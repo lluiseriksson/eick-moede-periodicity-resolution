@@ -1,0 +1,916 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.15cm]{geometry}
+\emergencystretch=2.5em
+\raggedbottom
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\cc}{\operatorname{cc}}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\vdep}{\operatorname{vdep}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ch}{\operatorname{char}}
+
+\title[Eick-Moede Periodicity Conjectures and Sharp Coclass-2 Periods]{Proof of the Eick-Moede Periodicity Conjectures for Finite Nilpotent Associative Algebras and Sharp Coclass-2 Periods}
+
+\author{Lluis Eriksson}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We resolve the periodicity conjectures for coclass graphs of finite-dimensional nilpotent associative algebras over finite fields posed by B.~Eick and T.~Moede (\emph{Exp.\ Math.} \textbf{26} (2017), 267 to 274; T.~Moede, Ph.D.\ thesis, TU Braunschweig, 2016, Conjectures~1.13, 1.14, Remark~4.21, and Conjecture~4.31). First, for every finite field $F = \F_q$ of characteristic $p$ ($q = p^f$, $f \ge 1$), every non-negative integer $r \ge 0$, and every maximal coclass tree $T$ in the coclass graph $\cG_F(r)$ with virtual depth $d_{\max} \le r$, we prove unconditionally that $T$ is virtually periodic (Conjecture~1.13), with periodic root of class at most $c_0 := \max(2r, 2r + d_{\max} - 1)$ for $r \ge 1$ ($c_0 := 1$ for $r = 0$) and period dividing $P(T) := p^{\lceil \log_p \max(1, d_{\max}) \rceil}(q - 1) \mid p^{\lceil \log_p \max(1, r) \rceil}(q - 1)$. This exponentially sharpens the conjectured $p$-exponent bound $s \le r$ of Remark~4.21 to $s \le \lceil \log_p \max(1, d_{\max}) \rceil$. Second, for every finite field $F = \F_q$, every $r \ge 0$, and every maximal coclass tree $T$ in $\cG_F(r)$, we prove unconditionally that all isomorphism classes of algebras in $T$ (and hence all finite-dimensional nilpotent associative $F$-algebras of coclass $r$) are described completely and irredundantly by finitely many explicit parametrized $t$-presentations (Conjecture~1.14). Third, for coclass $r = 2$ and every finite field $F = \F_q$ ($q = p^f$), we determine the exact virtual depth and exact minimal period of all $q + 4$ maximal coclass trees $T_{(\alpha_1, \alpha_2, \alpha_3)}$ in $\cG_F(2)$, together with explicit closed-form branch sizes for all $q + 3$ trees other than $T_{(0,0,0)}$ (for $c \ge 4$ at depth~$1$ and $c \ge 5$ at depth~$2$) and an exact orbit-stratum decomposition for $T_{(0,0,0)}$. In particular, we confirm items (1)(a), (1)(b), (2)(a), and (2)(c) of Conjecture~4.31 (Conjecture~5 of Eick and Moede, 2017) for all prime powers $q$, while refuting and repairing item~(2)(b): the maximal coclass tree $T_{(0,0,1)}$ has virtual depth~$1$, non-mainline branch size $1 + \gcd(3, c+1, q-1) + \gcd(2c-1, q-1)$ for all $c \ge 4$, and exact minimal period $\odd(q - 1)$ (the largest odd divisor of $q - 1$). Thus Conjecture~4.31(2)(b) (predicting period~$1$ for all $p > 2$) holds if and only if $q - 1$ is a power of~$2$ (e.g.\ $q \in \{3, 5, 9, 17, \dots\}$) and fails for every odd prime power $q$ with $\odd(q-1) > 1$, with smallest counterexample $q = 7$ (minimal period $3$, witnessed explicitly by three pairwise non-isomorphic $11$-dimensional commutative $\F_7$-algebras at class~$8$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Coclass theory was introduced for finite $p$-groups by Leedham-Green and Newman~\cite{LGN80} and later extended to finite-dimensional nilpotent associative algebras over fields by Eick and Moede~\cite{EM2015,EM2017} and Moede~\cite{Moede2016}. Throughout this paper, every associative algebra $A$ over a field $F$ is non-unital unless stated otherwise, and all numbered references to definitions, lemmas, theorems, remarks, and conjectures follow Moede's monograph~\cite{Moede2016} (which incorporates~\cite{EM2015} and~\cite{EM2017}, with Conjecture~4.31 of~\cite{Moede2016} corresponding to Conjecture~5 of~\cite{EM2017}).
+
+For a finite-dimensional nilpotent associative $F$-algebra $A$ with power series $A = A^1 > A^2 > \dots > A^c > A^{c+1} = \{0\}$, its \emph{nilpotency class} is $\cl(A) := c$ and its \emph{coclass} is $\cc(A) := \dim_F(A) - \cl(A) \ge 0$. For a fixed field $F$ and integer $r \ge 0$, the \emph{coclass graph} $\cG_F(r)$ is the directed graph whose vertices are the isomorphism classes of finite-dimensional nilpotent associative $F$-algebras of coclass $r$, with a directed edge $A \to B$ whenever $B / B^{\cl(B)} \cong A$ (equivalently, $B$ is an immediate descendant of $A$ of coclass $r$). Since every non-root vertex has a unique parent, $\cG_F(r)$ is a directed forest. A \emph{descendant tree} $T(R)$ consists of a vertex $R$ and all its descendants in $\cG_F(r)$. A descendant tree $T(R)$ is a \emph{coclass tree} if it contains a unique infinite directed path starting at its root $R$; it is a \emph{maximal coclass tree} if it is not properly contained in a larger coclass tree (Definition~1.8 of~\cite{Moede2016}).
+
+For a maximal coclass tree $T$ in $\cG_F(r)$ with unique infinite path $A_1 \to A_2 \to \cdots$ (whose vertices are the \emph{mainline algebras} of $T$), the $k$-th \emph{branch} $\cB_k$ is the subtree of $T(A_k)$ consisting of all vertices not contained in $T(A_{k+1})$, and its \emph{depth} $\dep(\cB_k)$ is the maximum distance in $\cB_k$ from the root $A_k$ (Definition~1.10 of~\cite{Moede2016}). By Theorem~1.11 and Theorem~4.16 of~\cite{Moede2016}, every maximal coclass tree $T$ in $\cG_F(r)$ has bounded depth, and every branch $\cB_k$ with $\cl(A_k) \ge 2r$ satisfies $\dep(\cB_k) \le r$. We define the \emph{virtual depth} of $T$ by
+\[
+  d_{\max} = \vdep(T) :=
+  \begin{cases}
+    0 & \text{if } r = 0, \\
+    \max\{\dep(\cB_k) : \cl(A_k) \ge 2r\} & \text{if } r \ge 1.
+  \end{cases}
+\]
+By Definition~1.12 of~\cite{Moede2016}, a maximal coclass tree $T$ with unique infinite path $A_1 \to A_2 \to \cdots$ is \emph{virtually periodic} with \emph{period} $d \ge 1$ and \emph{periodic root} $A_\ell$ if the descendant trees $T(A_i)$ and $T(A_{i+d})$ are isomorphic as directed graphs for every $i \ge \ell$.
+
+For finite $2$-groups, virtual periodicity of coclass graphs (Conjecture~P of Newman and O'Brien~\cite{NO99}) was proved by du~Sautoy~\cite{dS00} via zeta functions and by Eick and Leedham-Green~\cite{ELG08} via cohomological methods. Motivated by algorithmic computations of $\cG_F(1)$ ($|F| < 20$), $\cG_F(2)$ ($|F| \le 5$), and $\cG_{\F_2}(3)$, Eick and Moede~\cite{EM2017} (and~\cite{Moede2016}, Sections~4.3 and~4.5) formulated the following conjectures for finite nilpotent associative algebras:
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Conjecture~1.13 (General Periodicity Conjecture~\cite{EM2017,Moede2016}):} For every finite field $F$, every integer $r \ge 0$, and every maximal coclass tree $T$ in $\cG_F(r)$, $T$ is virtually periodic. Moreover, Remark~4.21 of~\cite{Moede2016} conjectured that for $|F| = q = p^f$, the period has the form $p^s(q - 1)$ with $s \le r$.
+  \item \textbf{Conjecture~1.14 (Parametrized Presentations Conjecture~\cite{EM2017,Moede2016}):} For every finite field $F$, every integer $r \ge 0$, and every maximal coclass tree $T$ in $\cG_F(r)$, the algebras in $T$ can be described by finitely many parametrized presentations.
+  \item \textbf{Conjecture~4.31 (Coclass-2 Structure Conjecture~\cite{Moede2016}; Conjecture~5 of~\cite{EM2017}):} For a finite field $F = \F_q$ of characteristic $p$, the $q + 4$ maximal coclass trees in $\cG_F(2)$ are all virtually periodic of finite depth; specifically:
+  \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+    \item if $p = 2$, there are $q + 3$ maximal coclass trees of depth~$1$ and period $q - 1$, and $1$ maximal coclass tree of depth~$2$ and period $2(q - 1)$;
+    \item if $p > 2$, there are $q + 1$ maximal coclass trees of depth~$1$ and period $q - 1$, $1$ maximal coclass tree of depth~$1$ and period~$1$, and $2$ maximal coclass trees of depth~$2$ and period $p(q - 1)$.
+  \end{enumerate}
+  (Conjecture~4.31 also states a count of $2q + 1$ finite maximal descendant trees for $p = 2$ and $2q + 2$ for $p > 2$; those finite trees lie outside the maximal coclass trees and are not part of the maximal coclass tree periodicity claims resolved below.)
+\end{itemize}
+Previously, Conjectures~1.13 and~1.14 were proved only for $r = 0$ (trivial) and $r = 1$ (Corollary~4.28 of~\cite{Moede2016}), while all $r \ge 2$ remained open.
+
+\subsection{Summary of Main Results}
+\label{subsec:results}
+
+Our main mechanism is an exact cocycle parametrization of every branch $\cB_c$ at class $c \ge c_0$ via a $c$-independent Hochschild-type linear space $\cZ_d$ coupled to a finite, $c$-independent truncated isomorphism parameter space $\cP_d$. The sole dependence of the isomorphism relation on the class $c$ enters through a single $d \times d$ lower-triangular tail transformation matrix $T_c(\alpha_1, \dots, \alpha_d)$, whose periodicity follows in four lines from the Frobenius endomorphism on $\F_q[t]/(t^d)$ and Lagrange's theorem on $\F_q^\times$.
+
+\begin{theorem}[Proof of Conjecture~1.13 and Logarithmic Sharpening of Remark~4.21]
+\label{thm:main-periodicity}
+Let $F = \F_q$ be any finite field of characteristic $p$ ($q = p^f$, $f \ge 1$), let $r \ge 0$ be any integer, and let $T$ be any maximal coclass tree in $\cG_F(r)$ with unique infinite path $A_1 \to A_2 \to \cdots$, inverse limit $A_\infty \cong F^\circ[[t]] \ltimes N$ ($\dim_F N = r$), and virtual depth $d_{\max} = \vdep(T) \le r$. Set $c_0 := \max(2r, 2r + d_{\max} - 1)$ if $r \ge 1$, and $c_0 := 1$ if $r = 0$. Let $u_R := \min\{u \ge 1 : t^u N = 0\}$ and $u_L := \min\{u \ge 1 : N t^u = 0\}$ for $r \ge 1$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item If $r \ge 1$, then $\cl(A_1) \le 2r$, so the class-$c$ quotient $A^{(c)} := A_\infty / A_\infty^{c+1}$ lies on the infinite path of $T$ for every $c \ge 2r$, and $d_{\max} \le \min(u_L, u_R) \le r$.
+  \item $T$ is virtually periodic with periodic root of class at most $c_0$ and period dividing
+  \[
+    P(T) := p^{\lceil \log_p \max(1, d_{\max}) \rceil}(q - 1) \;\Big|\; p^{\lceil \log_p \max(1, r) \rceil}(q - 1).
+  \]
+  In particular, Conjecture~1.13 holds for every finite field $F = \F_q$ and every coclass $r \ge 0$, and the $p$-exponent $s$ of the minimal period satisfies $s \le \lceil \log_p \max(1, d_{\max}) \rceil \le \lceil \log_p \max(1, r) \rceil \le r$, exponentially sharpening Remark~4.21 of~\cite{Moede2016}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Proof of Conjecture~1.14]
+\label{thm:main-presentations}
+Let $F = \F_q$ be any finite field of characteristic $p$ ($q = p^f$, $f \ge 1$), let $r \ge 0$ be any integer, and let $T$ be any maximal coclass tree in $\cG_F(r)$ with virtual depth $d_{\max} \le r$, threshold $c_0$ as in Theorem~\ref{thm:main-periodicity}, and period bound $P(T) = p^{\lceil \log_p \max(1, d_{\max}) \rceil}(q - 1)$. Then all isomorphism classes of algebras in $T$ are described completely and irredundantly by finitely many explicit parametrized $t$-presentations: the single mainline family $A^{(c)}$ ($c \ge c_0$), one parametrized family $\cP_{c, d, \tau}(k)$ ($k \in \Z_{\ge 0}$) for each non-mainline orbit representative $\tau \in \cR_{c,d}$ across $c_0 \le c < c_0 + P(T)$ and $1 \le d \le d_{\max}$, and finitely many constant presentations for the finite set of vertices of $T$ of class strictly less than $c_0$. Combined with Theorem~1.9 of~\cite{Moede2016}, all finite-dimensional nilpotent associative $F$-algebras of coclass $r$ are described by finitely many parametrized presentations.
+\end{theorem}
+
+\begin{theorem}[Complete Virtual Depth and Exact Minimal Period Classification for Coclass~$2$, Refuting and Repairing Conjecture~4.31]
+\label{thm:main-coclass2}
+Let $F = \F_q$ be any finite field of characteristic $p$ ($q = p^f$, $f \ge 1$), and let $\odd(q - 1)$ denote the largest odd divisor of $q - 1$. By Theorem~3.44 and Lemma~3.43 of~\cite{Moede2016}, $\cG_F(2)$ has exactly $q + 4$ maximal coclass trees $T_{(\alpha_1, \alpha_2, \alpha_3)}$, indexed by
+\[
+  (\alpha_1, \alpha_2, \alpha_3) \in \{(0,0,0), (0,0,1), (0,1,1), (0,1,0)\} \cup \{(1, x, 0) : x \in \F_q\},
+\]
+corresponding to the pro-nilpotent algebras $\langle t, a, b \mid at - \alpha_1 b, ta - \alpha_2 b, a^2 - \alpha_3 b, ab, ba, bt, tb, b^2 \rangle$. Let $N_c^{(d)}(T)$ denote the number of non-mainline vertices at depth $d$ in the branch $\cB_c$ rooted at $A^{(c)}$. Then for every finite field $F = \F_q$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \emph{($T_{(0,0,1)}$: Refutation and Repair of Conjecture~4.31(2)(b).)} The tree $T_{(0,0,1)}$ has virtual depth~$1$, exact non-mainline branch size
+  \[
+    N_c^{(1)}(T_{(0,0,1)}) = 1 + \gcd(3, c + 1, q - 1) + \gcd(2c - 1, q - 1) \qquad (\forall c \ge 4),
+  \]
+  and exact minimal period $\odd(q - 1)$. Consequently, $T_{(0,0,1)}$ has minimal period~$1$ if and only if $q - 1$ is a power of~$2$ (that is, $q = 2$, $q = 9$, or $q$ is a Fermat prime $3, 5, 17, \dots$). In particular, Conjecture~4.31(2)(b) (predicting period~$1$ for all $p > 2$) is \textbf{false} for every odd prime power $q$ with $\odd(q - 1) > 1$. The smallest counterexample is $q = 7$, where $T_{(0,0,1)}$ has exact minimal period $3$, with $N_6^{(1)} = N_7^{(1)} = 3$ and $N_8^{(1)} = 7$, witnessed by three pairwise non-isomorphic $11$-dimensional commutative $\F_7$-algebras $B_8(u, 0)$ ($u \in \{1, 2, 3\}$).
+  \item \emph{($T_{(0,1,1)}$.)} The tree $T_{(0,1,1)}$ has virtual depth~$1$, exact non-mainline branch size $N_c^{(1)}(T_{(0,1,1)}) = \gcd(c - 1, q - 1)$ for all $c \ge 4$, and exact minimal period $q - 1$.
+  \item \emph{($T_{(0,1,0)}$, $T_{(1,0,0)}$, and $T_{(1,x,0)}$ for $x \in \F_q \setminus \{0, 1, -1\}$.)} Each of these trees has virtual depth~$1$, exact non-mainline branch size $N_c^{(1)} = 1 + \gcd(2, c + 1, q - 1) + \gcd(c - 3, q - 1)$ for all $c \ge 4$, and exact minimal period $q - 1$.
+  \item \emph{($T_{(0,0,0)}$.)} The tree $T_{(0,0,0)}$ has virtual depth~$1$ and exact minimal period $q - 1$.
+  \item \emph{($T_{(1,1,0)}$ for all $p$, and $T_{(1,-1,0)}$ for $p > 2$.)} Each of these trees has virtual depth~$2$, explicit closed-form depth-$1$ and depth-$2$ branch sizes for all $c \ge 5$ (given in Propositions~\ref{prop:T1m10} and~\ref{prop:T110}), and exact minimal period $p(q - 1)$.
+\end{enumerate}
+In summary, among the $q + 4$ maximal coclass trees of $\cG_{\F_q}(2)$: for $p = 2$, there are $q + 3$ trees of virtual depth~$1$ and exact minimal period $q - 1$ (since $\odd(q - 1) = q - 1$) and $1$ tree of virtual depth~$2$ and exact minimal period $2(q - 1)$, confirming items~(1)(a) and~(1)(b) of Conjecture~4.31; for $p > 2$, there are $q + 1$ trees of virtual depth~$1$ and exact minimal period $q - 1$, $1$ tree ($T_{(0,0,1)}$) of virtual depth~$1$ and exact minimal period $\odd(q - 1)$, and $2$ trees of virtual depth~$2$ and exact minimal period $p(q - 1)$, confirming items~(2)(a) and~(2)(c) and repairing item~(2)(b) of Conjecture~4.31.
+\end{theorem}
+
+As an independent computational cross-check at coclass $r = 3$, our cocycle framework also recovers the exact depth-$1$, depth-$2$, and depth-$3$ rooted branch trees of Moede's coclass-$3$ tree $T_{23}$ over $\F_2$ (Section~6.3 of~\cite{Moede2016}): since Theorem~\ref{thm:main-periodicity} gives $d_{\max} \le 3$, $c_0 \le 8$, and period dividing $2^{\lceil \log_2 3 \rceil}(2 - 1) = 4$ for $c \ge 8$, our exact canonical tree-isomorphism verification over $8 \le c \le 15$ shows $\cB_8 \cong \cB_{10} \not\cong \cB_9 \cong \cB_{11}$ with $(N_c^{(1)}, N_c^{(2)}, N_c^{(3)}) = (3, 5, 8)$ for even $c \ge 8$ and $(3, 8, 13)$ for odd $c \ge 9$, proving $d_{\max}(T_{23}) = 3$ and exact minimal period $2 \mid 4$.
+
+\section{Cocycle Parametrization of Branches of Maximal Coclass Trees}
+\label{sec:cocycle}
+
+Throughout Sections~\ref{sec:cocycle} and~\ref{sec:proof-main}, let $F$ be a field (assumed finite $F = \F_q$ of characteristic $p$ when applying Fermat's theorem and finiteness in Theorem~\ref{thm:main-periodicity} and~\ref{thm:main-presentations}), let $r \ge 1$ be an integer, and let $T$ be a maximal coclass tree in $\cG_F(r)$ with unique infinite path $A_1 \to A_2 \to \cdots$ and inverse limit $A_\infty := \varprojlim A_k$.
+
+By Theorem~1.4 of~\cite{Moede2016} (Theorem~1 of~\cite{EM2015}), $A_\infty \cong F^\circ[[t]] \ltimes N$ where $F^\circ[[t]] = t F[[t]]$ is the maximal ideal of the formal power series ring and $N := \Ann^*(A_\infty)$ is an $r$-dimensional two-sided ideal of $A_\infty$ satisfying $A_\infty^{r+1} = t^{r+1} F[[t]]$ and $N \cap A_\infty^{r+1} = \{0\}$. In particular, every product in $A_\infty$ of length at least $r + 1$ containing at least one factor in $N$ lies in $N \cap A_\infty^{r+1} = \{0\}$. Fix an $F$-basis $b_1, \dots, b_r$ of $N$ (for instance, refined along the upper annihilator series as in Lemma~4.8 of~\cite{Moede2016}) and let $s \colon N \times N \to N$, $L \colon N \to N$, and $R \colon N \to N$ be the bilinear and linear structure maps of $A_\infty$ defined by
+\[
+  b_i b_j = s(b_i, b_j) = s_{ij}, \qquad t b_i = L(b_i) = s_{0i}, \qquad b_i t = R(b_i) = s_{i0} \qquad (1 \le i, j \le r).
+\]
+Since $t^r N \subseteq A_\infty^{r+1} \cap N = \{0\}$ and $N t^r \subseteq A_\infty^{r+1} \cap N = \{0\}$, both linear endomorphisms $L, R \in \operatorname{End}_F(N)$ are nilpotent with $L^r = R^r = 0$. Define the left and right nilpotency indices
+\[
+  u_R := \min\{u \ge 1 : L^u = 0\} \le r, \qquad u_L := \min\{u \ge 1 : R^u = 0\} \le r.
+\]
+For every integer $c \ge r$, the mainline quotient $A^{(c)} := A_\infty / A_\infty^{c+1}$ has dimension $c + r$, class $c$, coclass $r$, and vector-space decomposition $A^{(c)} = \Span_F(t, t^2, \dots, t^c) \oplus N$ with $t^{c+1} = 0$ and the same $N$-structure maps $(s, L, R)$.
+
+\subsection{The \texorpdfstring{$c$}{c}-Independent Cocycle Space \texorpdfstring{$\cZ_d$}{Z\_d}}
+\label{subsec:z2}
+
+For any integer $d \ge 0$, let $V_d := F^d$ with standard basis $e_1, \dots, e_d$ (so $V_0 = \{0\}$) and nilpotent shift operator $S \colon V_d \to V_d$ defined by $S(e_m) := e_{m+1}$ for $1 \le m < d$ and $S(e_d) := 0$ (so $S^d = 0$). Let $\cZ_d$ be the $F$-vector space of triples $\tau = (\tau_{NN}, \tau_{tN}, \tau_{Nt})$, where $\tau_{NN} \colon N \times N \to V_d$ is $F$-bilinear and $\tau_{tN}, \tau_{Nt} \colon N \to V_d$ are $F$-linear, satisfying the following five linear cocycle equations for all $x, y, z \in N$:
+\begin{align}
+  \tau_{NN}(s(x, y), z) - \tau_{NN}(x, s(y, z)) &= 0, \label{eq:z1} \\
+  \tau_{NN}(L x, y) - \tau_{tN}(s(x, y)) - S(\tau_{NN}(x, y)) &= 0, \label{eq:z2} \\
+  \tau_{NN}(R x, y) - \tau_{NN}(x, L y) &= 0, \label{eq:z3} \\
+  \tau_{Nt}(s(x, y)) - \tau_{NN}(x, R y) + S(\tau_{NN}(x, y)) &= 0, \label{eq:z4} \\
+  \tau_{Nt}(L x) - \tau_{tN}(R x) + S\bigl(\tau_{tN}(x) - \tau_{Nt}(x)\bigr) &= 0. \label{eq:z5}
+\end{align}
+Crucially, the vector space $\cZ_d$ depends only on $(N, s, L, R)$ and $d$, and is completely independent of $c$. For $d \ge 1$, let $\pi_d \colon \cZ_d \to \cZ_{d-1}$ be the linear projection dropping the $e_d$-coordinate; since $S$ maps $\Span_F(e_d)$ to $0$, $\pi_d$ maps $\cZ_d$ into $\cZ_{d-1}$.
+
+Given $c \ge 2r$, $0 \le d \le r$, and $\tau \in \cZ_d$, identify $V_d$ with $V_{c,d} := \Span_F(t^{c+1}, \dots, t^{c+d})$ via $e_m \leftrightarrow t^{c+m}$ (under which $S$ is multiplication by $t$). Define a bilinear multiplication on the $(c + d + r)$-dimensional $F$-vector space
+\[
+  W_{c,d} := \Span_F(t, t^2, \dots, t^{c+d}) \oplus N
+\]
+by setting, for $1 \le a, b \le c + d$ and $x, y \in N$:
+\begin{align}
+  t^a \cdot t^b &:= \begin{cases} t^{a+b} & \text{if } a + b \le c + d, \\ 0 & \text{if } a + b > c + d, \end{cases} \label{eq:mul-tt} \\
+  x \cdot y &:= s(x, y) + \tau_{NN}(x, y), \label{eq:mul-NN} \\
+  t^a \cdot x &:= L^a(x) + \sum_{j=0}^{a-1} S^j\bigl(\tau_{tN}(L^{a-1-j} x)\bigr), \label{eq:mul-tN} \\
+  x \cdot t^a &:= R^a(x) + \sum_{j=0}^{a-1} S^j\bigl(\tau_{Nt}(R^{a-1-j} x)\bigr). \label{eq:mul-Nt}
+\end{align}
+Note that for every $a \ge r + d$ and every $0 \le j \le a - 1$, either $j \ge d$ (so $S^j = 0$) or $a - 1 - j \ge r$ (so $L^{a-1-j} = R^{a-1-j} = 0$). Hence
+\begin{equation}
+  t^a \cdot N = N \cdot t^a = \{0\} \qquad \text{for all } a \ge r + d.
+  \label{eq:t-ann-N}
+\end{equation}
+Because $c \ge 2r \ge r + d$, every $t^{c+m} \in V_{c,d}$ ($m \ge 1$) has exponent $c + m \ge 2r + 1 > r + d$, so $V_{c,d} \cdot N = N \cdot V_{c,d} = \{0\}$; moreover $2(c + 1) > c + d$, so $V_{c,d}^2 = \{0\}$, and $t \cdot v = v \cdot t = S(v)$ for all $v \in V_{c,d}$.
+
+\begin{lemma}[Associativity, Class, Coclass, and Power Series of $B_c(\tau)$]
+\label{lem:Bc-assoc}
+Let $c \ge 2r$ and $0 \le d \le r$. For every $\tau \in \cZ_d$, the multiplication \eqref{eq:mul-tt} to \eqref{eq:mul-Nt} turns $W_{c,d}$ into a $(c + d + r)$-dimensional nilpotent associative $F$-algebra, denoted $B_c(\tau)$, satisfying:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item $B_c(\tau)$ has class $c + d$, coclass $r$, and $t$-presentation
+  \begin{multline*}
+    B_c(\tau) \cong \bigl\langle t, b_1, \dots, b_r \;\big|\; t^{c+d+1},\;
+    b_i b_j - s_{ij} - \tau_{NN}(b_i, b_j), \\
+    t b_i - s_{0i} - \tau_{tN}(b_i),\;
+    b_i t - s_{i0} - \tau_{Nt}(b_i) \bigr\rangle.
+  \end{multline*}
+  \item $B_c(\tau)^k = \Span_F(t^k, t^{k+1}, \dots, t^{c+d})$ for every $r + 1 \le k \le c + d$, and $B_c(\tau)^{c+d+1} = \{0\}$.
+  \item $B_c(\tau) / B_c(\tau)^{c+1} \cong A^{(c)}$, and for $d \ge 1$ the parent of $B_c(\tau)$ in $\cG_F(r)$ is $B_c(\tau) / B_c(\tau)^{c+d} \cong B_c(\pi_d(\tau))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+To verify associativity on all triples of basis elements $(X, Y, Z)$ from $\{t^a : 1 \le a \le c+d\} \cup \{b_1, \dots, b_r\}$, we check each type:
+\begin{itemize}[leftmargin=1.6em]
+  \item $(t^a, t^b, t^e)$: clear from \eqref{eq:mul-tt}.
+  \item $(t^a, t^b, x)$ ($x \in N$): if $a + b > c + d$, then $a + b \ge c + d + 1 \ge 2r + 1 > r + d$, so $(t^a t^b) x = 0$, while $t^a (t^b x) = L^{a+b}(x) + \sum_{w=0}^{a+b-1} S^w(\tau_{tN}(L^{a+b-1-w} x)) = 0$ by the same vanishing as \eqref{eq:t-ann-N}. If $a + b \le c + d$, then using \eqref{eq:mul-tN} and $t^a \cdot S^u(v) = S^{a+u}(v)$:
+  \begin{align*}
+    t^a (t^b x)
+    &= t^a L^b(x) + \sum_{u=0}^{b-1} S^{a+u}\bigl(\tau_{tN}(L^{b-1-u} x)\bigr) \\
+    &= L^{a+b}(x) + \sum_{v=0}^{a-1} S^v\bigl(\tau_{tN}(L^{a+b-1-v} x)\bigr) + \sum_{w=a}^{a+b-1} S^w\bigl(\tau_{tN}(L^{a+b-1-w} x)\bigr) = t^{a+b} x.
+  \end{align*}
+  \item $(x, t^a, t^b)$: symmetric via $R$ and \eqref{eq:mul-Nt}.
+  \item $(x, y, z)$ ($x, y, z \in N$): since $V_{c,d} \cdot N = N \cdot V_{c,d} = \{0\}$ and $(N, s)$ is associative, $(xy)z - x(yz) = \tau_{NN}(s(x, y), z) - \tau_{NN}(x, s(y, z)) = 0$ by \eqref{eq:z1}.
+  \item $(t^a, x, y)$, $(x, t^a, y)$, $(x, y, t^a)$, and $(t^a, x, t^b)$: for $a = b = 1$, expanding directly using $V_{c,d} \cdot N = N \cdot V_{c,d} = \{0\}$, $t \cdot v = v \cdot t = S(v)$, and associativity of $A_\infty$ yields precisely \eqref{eq:z2}, \eqref{eq:z3}, \eqref{eq:z4}, and \eqref{eq:z5} respectively. For general $a, b \ge 1$, induction on $a + b$ reduces immediately to $a = b = 1$: for instance,
+  \[
+    t^a(xy) = t(t^{a-1}(xy)) = t((t^{a-1} x) y) = t(n y) = (tn) y = (t(n + v)) y = (t^a x) y,
+  \]
+  where $t^{a-1} x = n + v$ with $n \in N$ and $v \in V_{c,d}$ (using $v y = 0$ and $t(v y) = 0 = (t v) y$). The triples $(x, t^a, y)$, $(x, y, t^a)$, and $(t^a, x, t^b)$ follow identically.
+\end{itemize}
+Thus $B_c(\tau)$ is associative. Since $B_c(\tau) / V_{c,d} = A^{(c)}$ as algebras, every word of length $r + 1$ in $\{t, b_1, \dots, b_r\}$ containing at least one $b_i$ lies in $V_{c,d}$. Because $V_{c,d}$ is annihilated by $N$ on both sides and by $t^d$, multiplying any element of $V_{c,d}$ by any $d$ elements of $B_c(\tau)$ yields $0$. Given any word $W$ of length $c + d + 1$ in $\{t, b_1, \dots, b_r\}$: if $W$ has no $b_i$, then $W = t^{c+d+1} = 0$; if $W$ contains at least one $b_i$, it has a contiguous subword $U$ of length $r + 1$ containing $b_i$, so $U \in V_{c,d}$, and the remaining $(c + d + 1) - (r + 1) = c + d - r \ge d$ factors annihilate $U$, giving $W = 0$. Hence $B_c(\tau)^{c+d+1} = \{0\}$. Since $t^{c+d} \neq 0$, we have $\cl(B_c(\tau)) = c + d$ and $\cc(B_c(\tau)) = (c + d + r) - (c + d) = r$.
+
+For (b), every $t^k$ ($r + 1 \le k \le c + d$) lies in $B_c(\tau)^k$. Conversely, let $W$ be any product of length $k \ge r + 1$ in $\{t, b_1, \dots, b_r\}$ containing at least one factor in $N$, and pick a contiguous subword $U$ of length $r + 1$ containing that factor. Then $U \in V_{c,d}$. If $k \le c + 1$, then $W \in V_{c,d} \subseteq \Span_F(t^k, \dots, t^{c+d})$; if $k \ge c + 2$, then the remaining $k - (r + 1) \ge (c + 2) - (r + 1) = c - r + 1 \ge r + 1 > d$ factors outside $U$ annihilate $U \in V_{c,d}$, so $W = 0 \in \Span_F(t^k, \dots, t^{c+d})$. Hence $B_c(\tau)^k = \Span_F(t^k, \dots, t^{c+d})$ for all $r + 1 \le k \le c + d$.
+
+For the presentation in (a), the relations hold in $B_c(\tau)$, and conversely modulo these relations every non-empty word in the free non-unital algebra $F\langle t, b_1, \dots, b_r \rangle$ reduces to a linear combination of $\{t, \dots, t^{c+d}, b_1, \dots, b_r\}$ (since each relation replaces products of $b_i, b_j$ or $t b_i, b_i t$ by elements of $N + V_{c,d}$, strictly reducing the length of any $N$-containing word until it lands in $N + V_{c,d}$). Comparing dimensions gives isomorphism. Part (c) follows immediately from (b), as $B_c(\tau)^{c+1} = V_{c,d}$ and $B_c(\tau)^{c+d} = \Span_F(t^{c+d})$.
+\end{proof}
+
+\subsection{Surjectivity onto \texorpdfstring{$T(A^{(c)})$}{T(A\textasciicircum(c))} and Root-Class Bound}
+\label{subsec:surj}
+
+\begin{lemma}[Surjectivity of $B_c(\tau)$ onto $T(A^{(c)})$]
+\label{lem:surj}
+Let $c \ge 2r$ and $0 \le d \le r$. Every algebra $B \in T(A^{(c)})$ of class $c + d$ is isomorphic to $B_c(\tau)$ for some $\tau \in \cZ_d$.
+\end{lemma}
+
+\begin{proof}
+We induct on $d$. For $d = 0$, $B \cong A^{(c)} = B_c(0)$. Suppose $d \ge 1$ and the result holds for $d - 1$. Since $B \in T(A^{(c)})$ has coclass $r$ and class $c + d$, its parent $B' := B / B^{c+d}$ lies in $T(A^{(c)})$ and has class $c + d - 1$, so $\dim_F(B^{c+d}) = 1$ and $B' \cong B_c(\tau')$ for some $\tau' \in \cZ_{d-1}$. Lift the generators $t, b_1, \dots, b_r$ of $B'$ to elements $\tilde{t}, \tilde{b}_1, \dots, \tilde{b}_r \in B$.
+
+In $B'$, Lemma~\ref{lem:Bc-assoc}(b) gives $(B')^{c+d-1} = \Span_F(t^{c+d-1})$, so $B^{c+d-1} = F \tilde{t}^{c+d-1} + B^{c+d}$. Since $B^{c+d+1} = \{0\}$, we have $B \cdot B^{c+d} = B^{c+d} \cdot B = \{0\}$, and therefore
+\[
+  B^{c+d} = B \cdot B^{c+d-1} = F \tilde{t}^{c+d} + \sum_{i=1}^r F (\tilde{b}_i \tilde{t}^{c+d-1}).
+\]
+Now in $B'$, we have $\tilde{b}_i \tilde{t}^r \in (B')^{c+1}$ (since $R^r = 0$), so in $B$ we have $\tilde{b}_i \tilde{t}^r \in B^{c+1}$. Multiplying on the right by $\tilde{t}^{c+d-1-r}$ (note $c + d - 1 - r \ge r + d - 1 \ge 1$ since $c \ge 2r$) yields $\tilde{b}_i \tilde{t}^{c+d-1} \in B^{2c + d - r} \subseteq B^{c + d + 1} = \{0\}$ (as $c \ge r + 1$). Hence $B^{c+d} = F \tilde{t}^{c+d}$, and since $B^{c+d} \neq \{0\}$, $\tilde{t}^{c+d}$ is a basis of $B^{c+d}$.
+
+Consequently, the $c + d + r$ elements $\tilde{t}, \dots, \tilde{t}^{c+d}, \tilde{b}_1, \dots, \tilde{b}_r$ form a basis of $B$, and every defining relation of $B' = B_c(\tau')$ evaluates in $B$ to a scalar multiple of $\tilde{t}^{c+d}$:
+\[
+  \tilde{b}_i \tilde{b}_j = \tilde{s}_{ij} + \tau_{NN}(b_i, b_j), \qquad
+  \tilde{t} \tilde{b}_i = \tilde{s}_{0i} + \tau_{tN}(b_i), \qquad
+  \tilde{b}_i \tilde{t} = \tilde{s}_{i0} + \tau_{Nt}(b_i),
+\]
+for a unique triple $\tau = (\tau_{NN}, \tau_{tN}, \tau_{Nt})$ extending $\tau'$ by a $d$-th coordinate in $F \tilde{t}^{c+d}$. Moreover, $\tilde{b}_i \tilde{t}^r \in B^{c+1}$ implies $\tilde{b}_i \tilde{t}^{r+d} \in B^{c+d+1} = \{0\}$, and symmetrically $\tilde{t}^{r+d} \tilde{b}_i = 0$. Since $c + 1 \ge 2r + 1 > r + d$, $B^{c+1}$ annihilates $N$ on both sides, so the multiplication in $B$ coincides with \eqref{eq:mul-tt} to \eqref{eq:mul-Nt}. Associativity of $B$ therefore forces $\tau \in \cZ_d$, and $B \cong B_c(\tau)$.
+\end{proof}
+
+\begin{lemma}[Root-Class Bound for Maximal Coclass Trees]
+\label{lem:root-bound}
+Let $F$ be an arbitrary field, let $r \ge 1$, and let $A_\infty \cong F^\circ[[t]] \ltimes N$ and $A'_\infty \cong F^\circ[[t]] \ltimes N'$ be two pro-nilpotent $F$-algebras of coclass $r$. If $A_\infty / A_\infty^{c+1} \cong A'_\infty / (A'_\infty)^{c+1}$ for some integer $c \ge 2r$, then $A_\infty \cong A'_\infty$. Consequently, every maximal coclass tree $T$ in $\cG_F(r)$ has root $A_1$ of class $\cl(A_1) \le 2r$.
+\end{lemma}
+
+\begin{proof}
+Let $\bar{\phi} \colon A^{(c)} \xrightarrow{\sim} (A')^{(c)}$ be an isomorphism with $c \ge 2r$. Write
+\[
+  \bar{\phi}(t) = \sum_{k=1}^c \alpha_k t^k + \gamma, \qquad \bar{\phi}(b_i) = \sum_{k=1}^c \beta_{i,k} t^k + \sum_{j=1}^r M_{ij} b'_j,
+\]
+where $\gamma \in N'$ and $M = (M_{ij}) \in M_r(F)$. Since $\bar{\phi}$ preserves the power series and $(A^{(c)})^{r+1} = \Span_F(t^{r+1}, \dots, t^c)$, $(A^{(c)})^{r+2} = \Span_F(t^{r+2}, \dots, t^c)$ (valid because $r + 1 \le c$), we have $\bar{\phi}(t)^{r+1} \in (A'^{(c)})^{r+1} \setminus (A'^{(c)})^{r+2}$. Because $N'$ is an ideal of $(A')^{(c)}$ with $N' \cap ((A')^{(c)})^{r+1} = \{0\}$, every word of length $r + 1$ containing $\gamma$ vanishes in $(A')^{(c)}$, so $\bar{\phi}(t)^{r+1} \equiv \alpha_1^{r+1} t^{r+1} \pmod{((A')^{(c)})^{r+2}}$, forcing $\alpha_1 \neq 0$.
+
+Next, in $A^{(c)}$ we have $t^r b_i = 0$, so $\bar{\phi}(t)^r \bar{\phi}(b_i) = 0$ in $(A')^{(c)}$. Writing $P(t) := \sum_{k=1}^c \alpha_k t^k$ and $Q_i(t) := \sum_{k=1}^c \beta_{i,k} t^k$, every term in $(P(t) + \gamma)^r (Q_i(t) + M b'_i)$ containing $\gamma$ or $M b'_i$ lies in the ideal $N'$. Since $(A')^{(c)} = \Span_F(t, \dots, t^c) \oplus N'$ is a direct sum, the pure-$t$ component satisfies $P(t)^r Q_i(t) \equiv 0 \pmod{t^{c+1}}$. Because $\alpha_1 \neq 0$, $P(t)^r = t^r u(t)$ with $u(t) \in F[[t]]^\times$, forcing $t^{c-r+1} \mid Q_i(t)$, i.e.\ $\beta_{i,1} = \dots = \beta_{i, c-r} = 0$.
+
+Since $c \ge 2r$, we have $c - r + 1 \ge r + 1$, so $\bar{\phi}(b_i) \equiv M b'_i \pmod{((A')^{(c)})^{r+1}}$. If $v M = 0$ for some $v \in F^r \setminus \{0\}$, then $b := \sum v_i b_i \in N \setminus \{0\}$ satisfies $\bar{\phi}(b) \in ((A')^{(c)})^{c-r+1} \subseteq ((A')^{(c)})^{r+1} = \bar{\phi}((A^{(c)})^{r+1})$, contradicting injectivity of $\bar{\phi}$ since $N \cap (A^{(c)})^{r+1} = \{0\}$. Hence $M \in \GL_r(F)$.
+
+Finally, projecting the relations $\bar{\phi}(b_i)\bar{\phi}(b_j) = \bar{\phi}(s_{ij})$, $\bar{\phi}(t)\bar{\phi}(b_i) = \bar{\phi}(s_{0i})$, and $\bar{\phi}(b_i)\bar{\phi}(t) = \bar{\phi}(s_{i0})$ onto the direct summand $N'$ eliminates all $t$-terms (as $N'$ is an ideal and $t^k N' = N' t^k = \{0\}$ for $k \ge r$), yielding
+\begin{align*}
+  s'(M b'_i, M b'_j) &= M(s_{ij}), \\
+  \sum_{k=1}^{r-1} \alpha_k (L')^k(M b'_i) + s'(\gamma, M b'_i) &= M(s_{0i}), \qquad
+  \sum_{k=1}^{r-1} \alpha_k (R')^k(M b'_i) + s'(M b'_i, \gamma) = M(s_{i0}).
+\end{align*}
+Therefore $\Phi(t) := \sum_{k=1}^{r-1} \alpha_k t^k + \gamma$ and $\Phi(b_i) := M b'_i$ define a continuous isomorphism $\Phi \colon F^\circ[[t]] \ltimes N \xrightarrow{\sim} F^\circ[[t]] \ltimes N'$ (as $\alpha_1 \neq 0$ and $M \in \GL_r(F)$). Thus no two inequivalent infinite paths in $\cG_F(r)$ share a quotient of class $2r$. Hence the descendant tree $T(A^{(2r)})$ contains a unique infinite path, so $T(A^{(2r)}) \subseteq T$, which gives $\cl(A_1) \le 2r$.
+\end{proof}
+
+We also record the virtual depth bound (Theorem~4.16 and Remark~4.19 of~\cite{Moede2016}): for every $B \in \cB_c$ with $c \ge 2r$, Theorem~4.16 of~\cite{Moede2016} (and its opposite-algebra left-annihilator dual, Remark~4.19) shows that $B / B^{\cl(B) - u + 1}$ is mainline for both $u = u_R$ and $u = u_L$. Hence $\cl(B) - c \le \min(u_L, u_R) \le r$, giving
+\begin{equation}
+  d_{\max} = \vdep(T) \le \min(u_L, u_R) \le r.
+  \label{eq:vdep-bound}
+\end{equation}
+
+\section{Truncated Isomorphism Space, Frobenius-Fermat Periodicity, and Proofs of Theorems~\texorpdfstring{\ref{thm:main-periodicity}}{1.1} and~\texorpdfstring{\ref{thm:main-presentations}}{1.2}}
+\label{sec:proof-main}
+
+Let $r \ge 1$ and $0 \le d \le r$. Note that for every integer $c \ge \max(2r, 2r + d - 1)$, the following four inequalities hold simultaneously:
+\begin{equation}
+  c - r + 1 \ge r + d, \qquad
+  2(c - r + 1) \ge c + d + 1, \qquad
+  (c + 1) - (r + 1) \ge d, \qquad
+  c - r + 1 \ge r + 1.
+  \label{eq:four-ineq}
+\end{equation}
+In particular, for $d_{\max} = \vdep(T) \le r$ and $c_0 := \max(2r, 2r + d_{\max} - 1)$, all four inequalities \eqref{eq:four-ineq} hold simultaneously for every $0 \le d \le d_{\max}$ and every $c \ge c_0$.
+
+\subsection{Forced Form of Isomorphisms and Decoupling of \texorpdfstring{$T_c(\alpha)$}{T\_c(alpha)}}
+\label{subsec:iso-decouple}
+
+For any integer $d \ge 1$, any $c \ge 1$, and any tuple $\alpha = (\alpha_1, \dots, \alpha_d) \in F^\times \times F^{d-1}$, define the invertible lower-triangular $d \times d$ matrix $T_c(\alpha) \in \GL_d(F)$ whose $m$-th column ($1 \le m \le d$) consists of the coefficients of $t^{c+1}, \dots, t^{c+d}$ in the polynomial expansion
+\[
+  \Bigl(\sum_{k=1}^d \alpha_k t^k\Bigr)^{c+m} \pmod{t^{c+d+1}}.
+\]
+Explicitly, setting $q_\alpha(t) := \sum_{j=1}^{d-1} (\alpha_{j+1}/\alpha_1) t^j \in t F[t]$, we have
+\begin{equation}
+  \Bigl(\sum_{k=1}^d \alpha_k t^k\Bigr)^{c+m} \equiv \alpha_1^{c+m} t^{c+m} \bigl(1 + q_\alpha(t)\bigr)^{c+m} \pmod{t^{c+d+1}},
+  \label{eq:Tc-def}
+\end{equation}
+so the $(n, m)$-entry of $T_c(\alpha)$ ($1 \le m \le n \le d$) is $\alpha_1^{c+m}$ times the coefficient of $t^{n - m}$ in $(1 + q_\alpha(t))^{c+m}$, and the diagonal entries are $\alpha_1^{c+m} \neq 0$. For $d = 0$, $T_c$ is the empty $0 \times 0$ matrix.
+
+\begin{lemma}[Forced Form of Isomorphisms Between Branch Algebras]
+\label{lem:iso-form}
+Let $r \ge 1$, $0 \le d \le r$, $c \ge \max(2r, 2r + d - 1)$, and $\tau, \tau' \in \cZ_d$. Every $F$-algebra isomorphism $\phi \colon B_c(\tau) \xrightarrow{\sim} B_c(\tau')$ has the form
+\begin{equation}
+  \phi(t) = \sum_{k=1}^{c+d} \alpha_k t^k + \gamma, \qquad
+  \phi(b_i) = \sum_{s=1}^r \tilde{\beta}_{i,s} t^{c - r + s} + \sum_{m=1}^d \hat{\beta}_{i,m} t^{c + m} + \sum_{j=1}^r M_{ij} b_j,
+  \label{eq:phi-form}
+\end{equation}
+with $\alpha_1 \in F^\times$, $\gamma \in N$, $M = (M_{ij}) \in \GL_r(F)$, and $\tilde{\beta}_{i,s}, \hat{\beta}_{i,m} \in F$. Moreover, for every $1 \le m \le d$,
+\begin{equation}
+  \phi(t^{c+m}) = \Bigl(\sum_{k=1}^d \alpha_k t^k\Bigr)^{c+m} \quad \text{in } B_c(\tau'),
+  \label{eq:phi-tail}
+\end{equation}
+so $\phi$ acts on $V_{c,d} = \Span_F(t^{c+1}, \dots, t^{c+d})$ via the matrix $T_c(\alpha_1, \dots, \alpha_d)$.
+\end{lemma}
+
+\begin{proof}
+Since $\phi$ preserves the power series and $B_c(\tau)^{c+1} = V_{c,d}$, $\phi$ induces an automorphism $\bar{\phi} \in \Aut(A^{(c)})$ on the quotient $B_c(\tau)/V_{c,d} = A^{(c)}$. By the proof of Lemma~\ref{lem:root-bound} (which uses only $c \ge 2r$), $\bar{\phi}$ satisfies $\alpha_1 \neq 0$, $\beta_{i,1} = \dots = \beta_{i, c-r} = 0$, and $M \in \GL_r(F)$, establishing \eqref{eq:phi-form}.
+
+For \eqref{eq:phi-tail}, let $P(t) := \sum_{k=1}^{c+d} \alpha_k t^k$, so $\phi(t) = P(t) + \gamma$, and expand $(P(t) + \gamma)^{c+m}$ as a sum of words of length $c + m$ in the two letters $P(t)$ and $\gamma$. Consider any word $W$ of length $c + m$ containing at least one letter $\gamma \in N$. Since $c + m \ge c + 1 \ge r + 1$, $W$ contains a contiguous subword $U$ of length $r + 1$ involving $\gamma$. In $A^{(c)} = B_c(\tau') / V_{c,d}$, $U$ lies in $N \cap (A^{(c)})^{r+1} = \{0\}$, so $U \in V_{c,d}$ in $B_c(\tau')$. Write $W = L_1 U R_1$; the total number of factors in $L_1$ and $R_1$ is $(c + m) - (r + 1) \ge (c + 1) - (r + 1) \ge d$ by \eqref{eq:four-ineq}. Since $V_{c,d}$ is annihilated by $N$ on both sides and by $t^d$, any product of $U \in V_{c,d}$ with at least $d$ factors in $B_c(\tau')$ vanishes. Thus every word containing $\gamma$ is zero, leaving $\phi(t^{c+m}) = P(t)^{c+m}$. Finally, any term in $P(t)^{c+m}$ containing a factor $\alpha_k t^k$ with $k \ge d + 1$ has $t$-degree at least $(c + m - 1) + (d + 1) = c + m + d \ge c + d + 1$, so it vanishes in $B_c(\tau')$. This proves \eqref{eq:phi-tail}.
+\end{proof}
+
+Now fix $1 \le d \le r$ (the case $d = 0$ is trivial since $\cZ_0 = \{0\}$). Define the $c$-independent truncated parameter set $\cP_d$ to consist of all tuples
+\[
+  g = (\alpha_1, \dots, \alpha_{r+d-1}, \gamma, M, \tilde{\beta}, \hat{\beta})
+  \in F^\times \times F^{r+d-2} \times N \times \GL_r(F) \times F^{r \times r} \times F^{r \times d}
+\]
+(where for $r = d = 1$ the factor $F^0$ is trivial) satisfying the following $c$-independent $N$-automorphism and pre-tail equations:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item ($N$-component of (R1) to (R3)): for all $1 \le i, j \le r$,
+  \begin{align*}
+    s(M b_i, M b_j) &= M(s_{ij}), \\
+    \sum_{k=1}^{r-1} \alpha_k L^k(M b_i) + s(\gamma, M b_i) &= M(s_{0i}), \\
+    \sum_{k=1}^{r-1} \alpha_k R^k(M b_i) + s(M b_i, \gamma) &= M(s_{i0}).
+  \end{align*}
+  \item (Pre-tail component on $\Span_F(t^{c-r+1}, \dots, t^c)$, indexed by $1 \le w \le r$): writing $\tilde{\beta}(x)_w := \sum_{u=1}^r x_u \tilde{\beta}_{u, w}$ for $x = \sum x_u b_u \in N$,
+  \begin{align*}
+    \tilde{\beta}(s_{ij})_w &= 0 \qquad (1 \le i, j, w \le r), \\
+    \sum_{\substack{1 \le k \le r-1,\; 1 \le s \le r \\ k + s = w}} \alpha_k \tilde{\beta}_{i, s} &= \tilde{\beta}(s_{0i})_w = \tilde{\beta}(s_{i0})_w \qquad (1 \le i, w \le r).
+  \end{align*}
+\end{enumerate}
+
+\begin{lemma}[Decoupling of $c$-Dependence]
+\label{lem:decouple}
+Let $r \ge 1$, $1 \le d \le r$, and $c \ge \max(2r, 2r + d - 1)$. There exists an explicit map $\cF_d \colon \cP_d \times \cZ_d \to \cZ_d$ (independent of $c$) such that for any $\tau, \tau' \in \cZ_d$,
+\begin{equation}
+  B_c(\tau) \cong B_c(\tau') \quad \Longleftrightarrow \quad \exists\, g = (\alpha_1, \dots, \alpha_{r+d-1}, \gamma, M, \tilde{\beta}, \hat{\beta}) \in \cP_d \text{ with } T_c(\alpha_1, \dots, \alpha_d) \cdot \tau = \cF_d(g, \tau'),
+  \label{eq:decouple}
+\end{equation}
+where $T_c(\alpha_1, \dots, \alpha_d)$ acts componentwise on the $V_d$-valued triple $\tau = (\tau_{NN}, \tau_{tN}, \tau_{Nt})$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:Bc-assoc}(a), a map on generators $t \mapsto \phi(t)$, $b_i \mapsto \phi(b_i)$ of the form \eqref{eq:phi-form} with $\alpha_1 \in F^\times$ and $M \in \GL_r(F)$ extends to an $F$-algebra homomorphism $\phi \colon B_c(\tau) \to B_c(\tau')$ if and only if $\phi(t)$ and $\phi(b_i)$ satisfy the defining relations:
+\begin{align*}
+  \text{(R0)} \quad & \phi(t)^{c+d+1} = 0, \\
+  \text{(R1)} \quad & \phi(b_i)\phi(b_j) = \phi(s_{ij}) + \phi(\tau_{NN}(b_i, b_j)), \\
+  \text{(R2)} \quad & \phi(t)\phi(b_i) = \phi(s_{0i}) + \phi(\tau_{tN}(b_i)), \\
+  \text{(R3)} \quad & \phi(b_i)\phi(t) = \phi(s_{i0}) + \phi(\tau_{Nt}(b_i)).
+\end{align*}
+Relation (R0) holds automatically because $B_c(\tau')^{c+d+1} = \{0\}$. Moreover, any such homomorphism with $\alpha_1 \neq 0$ and $M \in \GL_r(F)$ is automatically surjective (hence an isomorphism by equal dimension): $\phi(t)^{r+1} \equiv \alpha_1^{r+1} t^{r+1} \pmod{B_c(\tau')^{r+2}}$ implies $\operatorname{im}(\phi) \supseteq B_c(\tau')^{r+1}$ by descending induction on powers of $t$; then $\phi(b_i) \equiv M b_i \pmod{B_c(\tau')^{r+1}}$ with $M \in \GL_r(F)$ gives $\operatorname{im}(\phi) \supseteq N$; and finally $\phi(t) \equiv \alpha_1 t + \dots + \alpha_r t^r \pmod{N + B_c(\tau')^{r+1}}$ with $\alpha_1 \neq 0$ generates $t, \dots, t^r \pmod{N + B_c(\tau')^{r+1}}$.
+
+Now expand (R1), (R2), and (R3) in $B_c(\tau')$ using \eqref{eq:t-ann-N} and the four inequalities \eqref{eq:four-ineq}:
+\begin{itemize}[leftmargin=1.6em]
+  \item Write $\tilde{\beta}_i := \sum_{s=1}^r \tilde{\beta}_{i,s} t^{c-r+s}$ and $\hat{\beta}_i := \sum_{m=1}^d \hat{\beta}_{i,m} t^{c+m}$. Since $c - r + 1 \ge r + d$ and $2(c - r + 1) \ge c + d + 1$, \eqref{eq:t-ann-N} gives
+  \[
+    N \cdot (\tilde{\beta}_i + \hat{\beta}_i) = (\tilde{\beta}_i + \hat{\beta}_i) \cdot N = (\tilde{\beta}_i + \hat{\beta}_i)(\tilde{\beta}_j + \hat{\beta}_j) = \{0\}.
+  \]
+  \item For every $k \ge r + d$, \eqref{eq:t-ann-N} gives $t^k \cdot N = N \cdot t^k = \{0\}$, and since $(c - r + 1) + (r + d) = c + d + 1$, we also have $t^k \cdot (\tilde{\beta}_i + \hat{\beta}_i) = (\tilde{\beta}_i + \hat{\beta}_i) \cdot t^k = 0$. Together with \eqref{eq:phi-tail}, the coefficients $\alpha_k$ for $k \ge r + d$ do not appear anywhere in (R1) to (R3).
+  \item In (R1), the left-hand side is $(M b_i)(M b_j) = s(M b_i, M b_j) + \tau'_{NN}(M b_i, M b_j)$, while the right-hand side is $M(s_{ij}) + \tilde{\beta}(s_{ij}) + \hat{\beta}(s_{ij}) + T_c(\alpha_1, \dots, \alpha_d) \tau_{NN}(b_i, b_j)$.
+  \item In (R2), the left-hand side is
+  \[
+    \sum_{k=1}^{r+d-1} \alpha_k (t^k \cdot M b_i) + \gamma \cdot (M b_i) + \sum_{k=1}^{r+d-1} \alpha_k t^k (\tilde{\beta}_i + \hat{\beta}_i).
+  \]
+  By \eqref{eq:mul-tN}, $t^k \cdot M b_i = L^k(M b_i) + \sum_{a=0}^{k-1} S^a(\tau'_{tN}(L^{k-1-a} M b_i))$, whose $V_{c,d}$-component is a $c$-independent linear function of $\tau'_{tN}$. Similarly, $\gamma \cdot (M b_i) = s(\gamma, M b_i) + \tau'_{NN}(\gamma, M b_i)$. Writing $\bar{\beta}_{i, u} := \tilde{\beta}_{i, u}$ for $1 \le u \le r$ and $\bar{\beta}_{i, r+m} := \hat{\beta}_{i, m}$ for $1 \le m \le d$, the product $\sum_{k=1}^{r+d-1} \alpha_k t^k (\tilde{\beta}_i + \hat{\beta}_i)$ decomposes cleanly into its pre-tail component $\sum_{w=1}^r (\sum_{k+s=w} \alpha_k \tilde{\beta}_{i,s}) t^{c-r+w}$ and its $V_{c,d}$-component $\sum_{m=1}^d (\sum_{k+u=r+m} \alpha_k \bar{\beta}_{i,u}) t^{c+m}$, both completely independent of $c$.
+  \item In (R3), the expansion is completely symmetric with $R$ and $\tau'_{Nt}$ in place of $L$ and $\tau'_{tN}$.
+\end{itemize}
+Neither side of (R1) to (R3) has any component in $\Span_F(t, \dots, t^{c-r})$. Equating the $N$-components and the pre-tail components of (R1) to (R3) is precisely the membership condition $g \in \cP_d$. Equating the $V_{c,d}$-components yields $T_c(\alpha_1, \dots, \alpha_d) \cdot \tau = \cF_d(g, \tau')$, where explicitly:
+\begin{align*}
+  \cF_d(g, \tau')_{NN}(b_i, b_j) &= \tau'_{NN}(M b_i, M b_j) - \hat{\beta}(s_{ij}), \\
+  \cF_d(g, \tau')_{tN}(b_i)_m &= \tau'_{NN}(\gamma, M b_i)_m + \sum_{k=1}^{r+d-1} \alpha_k \sum_{a=0}^{\min(k, m)-1} \tau'_{tN}(L^{k-1-a} M b_i)_{m - a} \\
+  &\quad + \sum_{\substack{1 \le k \le r+d-1,\; 1 \le u \le r+d \\ k + u = r + m}} \alpha_k \bar{\beta}_{i, u} - \hat{\beta}(s_{0i})_m, \\
+  \cF_d(g, \tau')_{Nt}(b_i)_m &= \tau'_{NN}(M b_i, \gamma)_m + \sum_{k=1}^{r+d-1} \alpha_k \sum_{a=0}^{\min(k, m)-1} \tau'_{Nt}(R^{k-1-a} M b_i)_{m - a} \\
+  &\quad + \sum_{\substack{1 \le k \le r+d-1,\; 1 \le u \le r+d \\ k + u = r + m}} \alpha_k \bar{\beta}_{i, u} - \hat{\beta}(s_{i0})_m.
+\end{align*}
+(Note that since $\phi$ preserves associativity and $T_c(\alpha_1, \dots, \alpha_d)$ is invertible, any $g \in \cP_d$ and $\tau' \in \cZ_d$ define an isomorphic algebra $B_c(\tau)$ when $\tau := T_c(\alpha_1, \dots, \alpha_d)^{-1} \cF_d(g, \tau')$, so $\cF_d(g, \tau') \in \cZ_d$ automatically.) Conversely, given $g \in \cP_d$ satisfying $T_c(\alpha_1, \dots, \alpha_d) \tau = \cF_d(g, \tau')$, setting $\alpha_k := 0$ for $k \ge r + d$ produces an isomorphism $\phi \colon B_c(\tau) \xrightarrow{\sim} B_c(\tau')$. This completes the proof.
+\end{proof}
+
+\subsection{Frobenius-Fermat Matrix Periodicity and Proofs of Theorems~\texorpdfstring{\ref{thm:main-periodicity}}{1.1} and~\texorpdfstring{\ref{thm:main-presentations}}{1.2}}
+\label{subsec:frob-proof}
+
+\begin{lemma}[Frobenius-Fermat Matrix Periodicity]
+\label{lem:frob-fermat}
+Let $F = \F_q$ be a finite field of characteristic $p$ ($q = p^f$, $f \ge 1$), let $d \ge 1$, and let $e := \lceil \log_p d \rceil$ (so $p^e \ge d$). Set $P := p^e (q - 1)$. Then for every integer $c \ge 1$ and every $\alpha = (\alpha_1, \dots, \alpha_d) \in \F_q^\times \times \F_q^{d-1}$,
+\[
+  T_{c + P}(\alpha_1, \dots, \alpha_d) = T_c(\alpha_1, \dots, \alpha_d).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $1 \le m \le d$ and set $q_\alpha(t) := \sum_{j=1}^{d-1} (\alpha_{j+1}/\alpha_1) t^j \in t \F_q[t]$. By \eqref{eq:Tc-def}, column $m$ of $T_c(\alpha)$ is determined by $\alpha_1^{c+m}$ and $(1 + q_\alpha(t))^{c+m} \bmod t^{d - m + 1}$.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item Since $\alpha_1 \in \F_q^\times$ and $(q - 1) \mid P$, Lagrange's theorem gives $\alpha_1^P = 1$, hence $\alpha_1^{c + m + P} = \alpha_1^{c+m}$.
+  \item Since $\ch(\F_q) = p$, the Frobenius endomorphism yields $(1 + q_\alpha(t))^{p^e} = 1 + q_\alpha(t)^{p^e}$ in $\F_q[t]$. Because $q_\alpha(t) \in t \F_q[t]$ and $p^e \ge d \ge d - m + 1$, we have $q_\alpha(t)^{p^e} \in t^{p^e} \F_q[t] \subseteq t^{d - m + 1} \F_q[t]$, so
+  \[
+    \bigl(1 + q_\alpha(t)\bigr)^P = \bigl(1 + q_\alpha(t)^{p^e}\bigr)^{q - 1} \equiv 1 \pmod{t^{d - m + 1}}.
+  \]
+  Multiplying by $(1 + q_\alpha(t))^{c+m}$ gives $(1 + q_\alpha(t))^{c + m + P} \equiv (1 + q_\alpha(t))^{c+m} \pmod{t^{d - m + 1}}$.
+\end{enumerate}
+Hence every column of $T_{c+P}(\alpha)$ coincides with the corresponding column of $T_c(\alpha)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-periodicity}]
+If $r = 0$, $\cG_F(0)$ is the single infinite path $C_1 \to C_2 \to \cdots$ ($C_k = \langle t \mid t^{k+1} \rangle$), which has $d_{\max} = 0$, $c_0 = 1$, and period $1 \mid (q - 1) = P(T)$.
+
+Assume $r \ge 1$. Part~(a) is Lemma~\ref{lem:root-bound} together with \eqref{eq:vdep-bound}. For part~(b), set $c_0 := \max(2r, 2r + d_{\max} - 1)$ and $P := P(T) = p^{\lceil \log_p \max(1, d_{\max}) \rceil}(q - 1)$. For each $c \ge c_0$ and each $0 \le d \le d_{\max}$, let $\cV_d(c)$ denote the set of isomorphism classes of algebras in $T(A^{(c)})$ of class $c + d$, and define the equivalence relation $\sim_{c, d}$ on $\cZ_d$ by $\tau \sim_{c, d} \tau' \iff B_c(\tau) \cong B_c(\tau')$. By Lemmas~\ref{lem:Bc-assoc} and~\ref{lem:surj}, the map $\tau \mapsto [B_c(\tau)]$ induces a bijection $\cZ_d / \mathord{\sim}_{c, d} \xrightarrow{\sim} \cV_d(c)$.
+
+For every $1 \le d \le d_{\max}$, we have $p^{\lceil \log_p \max(1, d_{\max}) \rceil} \ge d_{\max} \ge d$, so Lemma~\ref{lem:frob-fermat} implies $T_{c + P}(\alpha_1, \dots, \alpha_d) = T_c(\alpha_1, \dots, \alpha_d)$ for all $\alpha \in \F_q^\times \times \F_q^{d-1}$. By Lemma~\ref{lem:decouple}, the equivalence relations $\sim_{c, d}$ and $\sim_{c + P, d}$ on $\cZ_d$ are identical (and for $d = 0$, $\cZ_0 = \{0\}$, so $\sim_{c, 0}$ and $\sim_{c + P, 0}$ are trivially identical). Therefore,
+\[
+  \Phi_{c, d} \colon \cV_d(c) \xrightarrow{\;\sim\;} \cV_d(c + P), \qquad [B_c(\tau)] \longmapsto [B_{c + P}(\tau)]
+\]
+is a well-defined bijection for every $0 \le d \le d_{\max}$.
+
+By Lemma~\ref{lem:Bc-assoc}(c), for every $1 \le d \le d_{\max}$ and every $\tau \in \cZ_d$, the parent of $[B_c(\tau)]$ in $\cG_F(r)$ is $[B_c(\pi_d(\tau))]$ and the parent of $[B_{c+P}(\tau)]$ is $[B_{c+P}(\pi_d(\tau))]$, so $\Phi_{c, d-1}(\operatorname{parent}(v)) = \operatorname{parent}(\Phi_{c, d}(v))$ for all $v \in \cV_d(c)$. In particular, for $d = 1$, $[B_c(\tau)] = [A^{(c+1)}] \iff \tau \sim_{c, 1} 0 \iff \tau \sim_{c+P, 1} 0 \iff [B_{c+P}(\tau)] = [A^{(c+P+1)}]$. Since a vertex $v \in \cV_d(c)$ ($d \ge 1$) lies in the branch $\cB_c$ if and only if its depth-$1$ ancestor is not $[A^{(c+1)}]$, and since every vertex of $\cB_c$ and $\cB_{c+P}$ has depth at most $d_{\max}$ by definition of $d_{\max}$, the restriction of $\bigsqcup_{d=0}^{d_{\max}} \Phi_{c, d}$ to $\cB_c$ is an isomorphism of rooted directed trees $\theta_c \colon \cB_c \xrightarrow{\sim} \cB_{c+P}$ sending the root $A^{(c)}$ to $A^{(c+P)}$.
+
+Finally, for any $c \ge c_0$, the descendant tree $T(A^{(c)})$ is the disjoint union $\bigsqcup_{k \ge c} \cB_k$ together with the directed mainline edges $A^{(k)} \to A^{(k+1)}$ ($k \ge c$). Gluing the rooted tree isomorphisms $\theta_k$ yields a directed-graph isomorphism
+\[
+  \Theta_c := \bigsqcup_{k \ge c} \theta_k \colon T(A^{(c)}) \xrightarrow{\;\sim\;} T(A^{(c + P)}) \qquad (\forall c \ge c_0).
+\]
+Thus $T$ is virtually periodic with periodic root $A^{(c_0)}$ and period dividing $P(T) \mid p^{\lceil \log_p \max(1, r) \rceil}(q - 1)$. Since $\lceil \log_p \max(1, r) \rceil \le r$ for all $p \ge 2$ and $r \ge 0$, this establishes Conjecture~1.13 and exponentially sharpens Remark~4.21.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-presentations}]
+The case $r = 0$ is immediate from the single family $C_k = \langle t \mid t^{k+1} \rangle$ ($k \ge 1$). For $r \ge 1$, let $c_0$ and $P = P(T)$ be as in Theorem~\ref{thm:main-periodicity}. For each residue $c \in \{c_0, c_0 + 1, \dots, c_0 + P - 1\}$ and each depth $d \in \{1, \dots, d_{\max}\}$, the vector space $\cZ_d$ is finite (over the finite field $\F_q$, $|\cZ_d| \le q^{(r^2 + 2r)d}$). Choose a complete, irredundant set of representatives $\cR_{c, d} \subseteq \cZ_d$ for the $\sim_{c, d}$-equivalence classes of vertices in $\cB_c$ at depth $d$. For each $\tau = (\tau^{(1)}, \dots, \tau^{(d)}) \in \cR_{c, d}$ and each integer $k \ge 0$, set $c_k := c + k P$ and define the parametrized $t$-presentation
+\begin{multline*}
+  \cP_{c, d, \tau}(k) := \Bigl\langle t, b_1, \dots, b_r \;\Big|\; t^{c_k + d + 1},\;
+  b_i b_j - s_{ij} - \sum_{m=1}^d \tau_{NN}^{(m)}(b_i, b_j) t^{c_k + m}, \\
+  t b_i - s_{0i} - \sum_{m=1}^d \tau_{tN}^{(m)}(b_i) t^{c_k + m},\;
+  b_i t - s_{i0} - \sum_{m=1}^d \tau_{Nt}^{(m)}(b_i) t^{c_k + m} \Bigr\rangle.
+\end{multline*}
+By the proof of Theorem~\ref{thm:main-periodicity}, the equivalence relation $\sim_{c_k, d}$ on $\cZ_d$ equals $\sim_{c, d}$ for every $k \ge 0$, and the non-mainline subset of $\cZ_d$ at $c_k$ is identical to that at $c$. Thus as $k$ ranges over $\Z_{\ge 0}$, the finite collection $\{\cP_{c, d, \tau}(k) : c_0 \le c < c_0 + P,\; 1 \le d \le d_{\max},\; \tau \in \cR_{c, d}\}$ together with the single mainline family $A^{(c)}$ ($c \ge c_0$) gives a complete, irredundant list of all isomorphism classes in $T(A^{(c_0)})$. Finally, $T \setminus T(A^{(c_0)}) = \bigsqcup_{\cl(A_1) \le c < c_0} \cB_c$ is a finite union of finite branches (since $F$ is finite and $T$ has bounded depth by Theorem~1.11 of~\cite{Moede2016}), contributing finitely many constant presentations. By Theorem~1.9 of~\cite{Moede2016}, $\cG_F(r)$ is a disjoint union of finitely many maximal coclass trees and finitely many remaining vertices, completing the proof of Conjecture~1.14.
+\end{proof}
+
+\section{Complete Virtual Depth and Exact Minimal Period Classification for Coclass 2}
+\label{sec:coclass2}
+
+Throughout this section, let $F = \F_q$ ($q = p^f$, $f \ge 1$) be an arbitrary finite field and $r = 2$. By Theorem~3.44 and Lemma~3.43 of~\cite{Moede2016}, the $q + 4$ equivalence classes of infinite paths in $\cG_F(2)$ have pro-nilpotent inverse limits $A_\infty(\alpha_1, \alpha_2, \alpha_3) = F^\circ[[t]] \ltimes N$, where $N = \Span_F(a, b)$ has basis $(b_1, b_2) = (a, b)$, all products with $b$ vanish, and
+\[
+  a t = \alpha_1 b, \qquad t a = \alpha_2 b, \qquad a^2 = \alpha_3 b,
+\]
+with $(\alpha_1, \alpha_2, \alpha_3) \in \{(0,0,0), (0,0,1), (0,1,1), (0,1,0)\} \cup \{(1, x, 0) : x \in \F_q\}$. We denote the corresponding maximal coclass tree by $T_{(\alpha_1, \alpha_2, \alpha_3)}$. By Theorem~\ref{thm:main-periodicity}, every branch $\cB_c$ of virtual depth $d_{\max} = 1$ stabilizes for $c \ge 2r = 4$, and every branch of virtual depth $d_{\max} = 2$ stabilizes for $c \ge 2r + 2 - 1 = 5$.
+
+\begin{lemma}[Cyclic-Group Orbit Count via Smith Normal Form]
+\label{lem:snf}
+Let $M \ge 1$ be an integer, let $C := \F_q^\times$ be cyclic of order $M = q - 1$, and let $k_1, k_2, \ell_1, \ell_2 \in \Z$ with $\ell_1 = 1$. Consider the action of $C \times C$ on $\F_q^2 \setminus \{(0, 0)\}$ defined by
+\[
+  (\alpha_1, \mu) \cdot (u, w) := \bigl(\mu^{k_1} \alpha_1^{k_2} u,\; \mu^{\ell_1} \alpha_1^{\ell_2} w\bigr).
+\]
+Then the exact number of orbits of $C \times C$ on $\F_q^2 \setminus \{(0, 0)\}$ is
+\[
+  1 + \gcd(k_1, k_2, M) + \gcd(k_1 \ell_2 - k_2, M).
+\]
+\end{lemma}
+
+\begin{proof}
+Partition $\F_q^2 \setminus \{(0, 0)\}$ into three invariant strata:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item $\{0\} \times \F_q^\times$: since $\ell_1 = 1$, varying $\mu \in C$ acts transitively, giving $1$ orbit.
+  \item $\F_q^\times \times \{0\}$: the image of $(\mu, \alpha_1) \mapsto \mu^{k_1} \alpha_1^{k_2}$ in $C \cong \Z / M\Z$ is the subgroup generated by $k_1$ and $k_2$, whose index is $\gcd(k_1, k_2, M)$.
+  \item $\F_q^\times \times \F_q^\times$: identifying $C \times C \cong (\Z / M\Z)^2$, the action is translation by the image of the integer matrix $E := \bigl(\begin{smallmatrix} k_1 & k_2 \\ 1 & \ell_2 \end{smallmatrix}\bigr)$. Using unimodular integer row and column operations (which remain invertible over $\Z / M\Z$),
+  \[
+    \begin{pmatrix} k_1 & k_2 \\ 1 & \ell_2 \end{pmatrix}
+    \longrightarrow
+    \begin{pmatrix} 1 & \ell_2 \\ k_1 & k_2 \end{pmatrix}
+    \longrightarrow
+    \begin{pmatrix} 1 & \ell_2 \\ 0 & k_2 - k_1 \ell_2 \end{pmatrix}
+    \longrightarrow
+    \begin{pmatrix} 1 & 0 \\ 0 & k_2 - k_1 \ell_2 \end{pmatrix}.
+  \]
+  Hence the cokernel of $E$ on $(\Z / M\Z)^2$ is isomorphic to $\Z / \gcd(k_1 \ell_2 - k_2, M)\Z$, yielding exactly $\gcd(k_1 \ell_2 - k_2, M)$ orbits.
+\end{enumerate}
+Summing the three strata gives $1 + \gcd(k_1, k_2, M) + \gcd(k_1 \ell_2 - k_2, M)$.
+\end{proof}
+
+\subsection{The Tree \texorpdfstring{$T_{(0,0,1)}$}{T\_(0,0,1)}: Refutation and Repair of Conjecture~4.31(2)(b)}
+\label{subsec:T001}
+
+\begin{proposition}[Exact Branch Sizes and Minimal Period of $T_{(0,0,1)}$]
+\label{prop:T001}
+For every finite field $F = \F_q$ ($q = p^f$), the tree $T_{(0,0,1)}$ has virtual depth $d_{\max} = 1$, exact non-mainline branch size
+\[
+  N_c^{(1)}(T_{(0,0,1)}) = 1 + \gcd(3, c + 1, q - 1) + \gcd(2c - 1, q - 1) \qquad (\forall c \ge 4),
+\]
+and exact minimal period $\odd(q - 1)$. In particular, Conjecture~4.31(2)(b) holds if and only if $q - 1$ is a power of~$2$, and fails for every odd prime power $q$ with $\odd(q - 1) > 1$.
+\end{proposition}
+
+\begin{proof}
+In $A_\infty(0, 0, 1)$, $a^2 = b$ and $ta = at = tb = bt = 0$, so $L = R = 0$, hence $u_L = u_R = 1$ and $d_{\max} \le 1$ by \eqref{eq:vdep-bound}. Let $c \ge 4$ and $d = 1$. Evaluating the five cocycle equations \eqref{eq:z1} to \eqref{eq:z5} on $(a, b)$ gives:
+\begin{itemize}[leftmargin=1.6em]
+  \item From \eqref{eq:z1}: $(a^2) a = a(a^2)$ gives $\tau_{NN}(b, a) = \tau_{NN}(a, b)$, and $(a^2) b = a(ab) = 0$ gives $\tau_{NN}(b, b) = 0$.
+  \item From \eqref{eq:z2} and \eqref{eq:z4}: $t(a^2) = (ta) a = 0$ and $(a^2) t = a(at) = 0$ give $\tau_{tN}(b) = \tau_{Nt}(b) = 0$.
+\end{itemize}
+Thus $\dim_F \cZ_1 = 4$, with coordinates $u_0 := \tau_{NN}(a, a)$, $u := \tau_{NN}(a, b) = \tau_{NN}(b, a)$, $v_1 := \tau_{tN}(a)$, and $v_2 := \tau_{Nt}(a)$.
+
+We compute the parameter space $\cP_1$:
+\begin{itemize}[leftmargin=1.6em]
+  \item $N$-automorphisms: $M(a) = \mu a + \nu b$ and $M(b) = M(a)^2 = \mu^2 b$ ($\mu \in \F_q^\times$, $\nu \in \F_q$); from $s(\gamma, M(a)) = 0$ we get $\gamma = \gamma_1 b$ ($\gamma_1 \in \F_q$), and $\alpha_1 \in \F_q^\times$ is free.
+  \item Pre-tail $\tilde{\beta}$: $\tilde{\beta}(a^2) = 0$ forces $\tilde{\beta}_{b, 1} = \tilde{\beta}_{b, 2} = 0$, while $\alpha_1 \tilde{\beta}_{a, 1} = \tilde{\beta}(ta)_2 = 0$ forces $\tilde{\beta}_{a, 1} = 0$, leaving $\tilde{\beta}_{a, 2} \in \F_q$ free.
+  \item Tail $\hat{\beta}$: $\hat{\beta}_b \in \F_q$ shifts $u_0 \mapsto u_0 - \hat{\beta}_b$ and leaves $(u, v_1, v_2)$ fixed, killing $u_0$ completely.
+  \item Pre-tail $\tilde{\beta}_{a, 2}$ shifts $(v_1, v_2) \mapsto (v_1 + \alpha_1 \tilde{\beta}_{a, 2}, v_2 + \alpha_1 \tilde{\beta}_{a, 2})$, killing $v_1 + v_2$ (or simply setting $v_2 = 0$) and leaving the invariant difference $w := v_1 - v_2 = \tau_{tN}(a) - \tau_{Nt}(a)$.
+\end{itemize}
+On the two-dimensional quotient coordinates $(u, w) \in \F_q^2$, Lemma~\ref{lem:decouple} gives:
+\begin{align*}
+  \alpha_1^{c+1} u &= \tau'_{NN}(M a, M b) = \mu^3 u', \\
+  \alpha_1^{c+1} v_1 &= \tau'_{NN}(\gamma_1 b, M a) + \alpha_1 \tau'_{tN}(M a) + \alpha_1 \tilde{\beta}_{a, 2} = \gamma_1 \mu u' + \alpha_1 \mu v'_1 + \alpha_1 \tilde{\beta}_{a, 2}, \\
+  \alpha_1^{c+1} v_2 &= \tau'_{NN}(M a, \gamma_1 b) + \alpha_1 \tau'_{Nt}(M a) + \alpha_1 \tilde{\beta}_{a, 2} = \gamma_1 \mu u' + \alpha_1 \mu v'_2 + \alpha_1 \tilde{\beta}_{a, 2}.
+\end{align*}
+Subtracting the last two equations cancels both $\gamma_1 \mu u'$ and $\alpha_1 \tilde{\beta}_{a, 2}$ identically, yielding
+\[
+  u = \mu^3 \alpha_1^{-(c+1)} u', \qquad w = \mu \alpha_1^{-c} w'.
+\]
+Applying Lemma~\ref{lem:snf} with $(k_1, k_2, \ell_1, \ell_2) = (3, -(c+1), 1, -c)$ gives $k_1 \ell_2 - k_2 = -3c + (c + 1) = -(2c - 1)$ and $\gcd(3, -(c+1), q-1) = \gcd(3, c+1, q-1)$, so
+\[
+  N_c^{(1)}(T_{(0,0,1)}) = 1 + \gcd(3, c + 1, q - 1) + \gcd(2c - 1, q - 1) \ge 3 \qquad (\forall c \ge 4).
+\]
+In particular $d_{\max} = 1$.
+
+Now write $q - 1 = 2^a m$ with $m := \odd(q - 1)$ odd. Since both $2c - 1$ and $3$ are odd, $\gcd(2c - 1, q - 1) = \gcd(2c - 1, m)$ and $\gcd(3, c + 1, q - 1) = \gcd(\gcd(3, m), c + 1)$, both of which are periodic in $c$ with period $m$. Since $T_{(0,0,1)}$ has depth~$1$ at all $c \ge 4$, the branch $\cB_c$ is a star graph with $N_c^{(1)}$ leaves, so $\cB_c \cong \cB_{c+m}$ for all $c \ge 4$, and therefore $m$ is a period of $T_{(0,0,1)}$. Conversely, suppose $k \ge 1$ is any period of $T_{(0,0,1)}$ for $c \ge 4$. Set $c^* := 4m + (m + 1)/2 \ge 4$. Then $2c^* - 1 = 9m$, so $\gcd(2c^* - 1, m) = m$. Moreover, if $3 \mid m$ then $3 \mid 9m = 2c^* - 1$, so $2c^* \equiv 1 \pmod 3$, hence $c^* \equiv 2 \pmod 3$ and $3 \mid (c^* + 1)$; thus $\gcd(3, c^* + 1, q - 1) = \gcd(3, m)$ simultaneously. Hence $N_{c^*}^{(1)} = 1 + \gcd(3, m) + m$. Since $N_{c^* + k}^{(1)} = N_{c^*}^{(1)}$ while $\gcd(3, c^* + k + 1, q - 1) \le \gcd(3, m)$ and $\gcd(2(c^* + k) - 1, m) \le m$, we must have $\gcd(2(c^* + k) - 1, m) = m$, so $m \mid (9m + 2k)$, hence $m \mid 2k$. Since $m$ is odd, $m \mid k$. Thus the exact minimal period of $T_{(0,0,1)}$ is $m = \odd(q - 1)$. Finally, $\odd(q - 1) = 1 \iff q - 1 = 2^a$ for some $a \ge 0$.
+\end{proof}
+
+\begin{example}[Explicit $11$-Dimensional $\F_7$-Counterexample to Conjecture~4.31(2)(b)]
+\label{ex:F7-counterexample}
+For $q = 7$ ($p = 7 > 2$), $q - 1 = 6 = 2 \cdot 3$, so $\odd(q - 1) = 3$. By Proposition~\ref{prop:T001}, for $c \ge 4$:
+\[
+  N_6^{(1)}(T_{(0,0,1)}) = 1 + 1 + 1 = 3, \qquad
+  N_7^{(1)}(T_{(0,0,1)}) = 1 + 1 + 1 = 3, \qquad
+  N_8^{(1)}(T_{(0,0,1)}) = 1 + 3 + 3 = 7.
+\]
+The $7$ non-mainline depth-$1$ children of $A^{(8)}$ in $T_{(0,0,1)}$ are the $11$-dimensional, class-$9$, coclass-$2$ $\F_7$-algebras $B_8(u, w)$ given by
+\[
+  B_8(u, w) := \bigl\langle t, a, b \;\big|\; t^{10},\; a^2 - b,\; ab - u t^9,\; ba - u t^9,\; ta - w t^9,\; at,\; tb,\; bt,\; b^2 \bigr\rangle
+\]
+for $(u, w) \in \{(0,1), (1,0), (2,0), (3,0), (1,1), (2,1), (3,1)\}$. In particular, the three commutative algebras $B_8(1, 0)$, $B_8(2, 0)$, and $B_8(3, 0)$ satisfy $a^3 = a b = u t^9$ and are pairwise non-isomorphic by a one-line direct check: any isomorphism $\phi \colon B_8(u, 0) \xrightarrow{\sim} B_8(u', 0)$ has $\phi(t) = \alpha_1 t + \cdots$ and $\phi(a) = \mu a + \cdots$ ($\alpha_1, \mu \in \F_7^\times$), forcing $\phi(a)^3 = \mu^3 u' t^9 = \phi(u t^9) = u \alpha_1^9 t^9$, so $u' / u = (\alpha_1^3 / \mu)^3 \in (\F_7^\times)^3 = \{1, 6\}$. Since $2, 3, 5 \notin \{1, 6\}$, no two of $B_8(1, 0), B_8(2, 0), B_8(3, 0)$ are isomorphic (whereas at $c = 6$, $u'/u = \alpha_1^7 / \mu^3 = \alpha_1 / \mu^3$ covers all of $\F_7^\times$, collapsing all $u \neq 0$ to a single commutative isomorphism class).
+\end{example}
+
+\subsection{The Depth-1 Trees \texorpdfstring{$T_{(0,1,1)}$, $T_{(0,1,0)}$, $T_{(1,0,0)}$, $T_{(1,x,0)}$ ($x \neq 0, \pm 1$), and $T_{(0,0,0)}$}{T\_(0,1,1), T\_(0,1,0), T\_(1,0,0), T\_(1,x,0), and T\_(0,0,0)}}
+\label{subsec:depth1-other}
+
+\begin{proposition}[$T_{(0,1,1)}$]
+\label{prop:T011}
+For every finite field $F = \F_q$, the tree $T_{(0,1,1)}$ has virtual depth $d_{\max} = 1$, exact non-mainline branch size $N_c^{(1)}(T_{(0,1,1)}) = \gcd(c - 1, q - 1)$ for all $c \ge 4$, and exact minimal period $q - 1$.
+\end{proposition}
+
+\begin{proof}
+Here $ta = b$, $a^2 = b$, and $at = 0$, so $R = 0$, $u_L = 1$, and $d_{\max} \le 1$ by \eqref{eq:vdep-bound}. For $c \ge 4$ and $d = 1$, the cocycle equations \eqref{eq:z1} to \eqref{eq:z5} force:
+$\tau_{NN}(b, a) = \tau_{NN}(a, b)$ (from $(a^2)a = a(a^2)$), $\tau_{NN}(b, b) = 0$, $\tau_{NN}(b, a) = \tau_{tN}(b)$ (from $(ta)a = t(a^2)$), $\tau_{NN}(a, b) = 0$ (from $(at)a = a(ta)$), $\tau_{Nt}(b) = 0$ (from $(a^2)t = a(at)$), and $\tau_{Nt}(b) = 0$ (from $(ta)t = t(at)$). Hence $\tau_{NN}(a, b) = \tau_{NN}(b, a) = \tau_{NN}(b, b) = \tau_{tN}(b) = \tau_{Nt}(b) = 0$, leaving the $3$-dimensional space $\cZ_1$ with coordinates $(\tau_{NN}(a, a), \tau_{tN}(a), \tau_{Nt}(a))$.
+
+For $\cP_1$: $M(a) = \mu a + \nu b$, $M(b) = \mu^2 b$, $s(\gamma, M a) = \gamma_0 \mu b$, and $M(at) = 0 = s(M a, \gamma) = \gamma_0 \mu b$ forces $\gamma_0 = 0$; then $M(ta) = \mu^2 b = \alpha_1 L(M a) = \alpha_1 \mu b$ forces $\alpha_1 = \mu$. Pre-tail conditions force $\tilde{\beta}_{b, 1} = \tilde{\beta}_{b, 2} = \tilde{\beta}_{a, 1} = 0$, leaving $\tilde{\beta}_{a, 2}$ free; $\hat{\beta}_b$ shifts $(\tau_{NN}(a, a), \tau_{tN}(a), \tau_{Nt}(a))$ by $(-\hat{\beta}_b, -\hat{\beta}_b, 0)$, while $\tilde{\beta}_{a, 2}$ shifts it by $(0, \alpha_1 \tilde{\beta}_{a, 2}, \alpha_1 \tilde{\beta}_{a, 2})$. Together they eliminate $\tau_{NN}(a, a)$ and $\tau_{tN}(a)$, leaving the single $1$-dimensional invariant coordinate $w := \tau_{Nt}(a) - \tau_{tN}(a) + \tau_{NN}(a, a)$. Since $\alpha_1 = \mu$ and $\tau_{NN}(a, b) = \tau_{NN}(b, a) = 0$, Lemma~\ref{lem:decouple} gives
+\[
+  \alpha_1^{c+1} w = \alpha_1 \mu w' = \alpha_1^2 w' \implies w = \alpha_1^{1 - c} w'.
+\]
+Thus the nonzero orbits on $\F_q^\times$ are the cosets of $\{\alpha_1^{c-1} : \alpha_1 \in \F_q^\times\}$, of exact cardinality $N_c^{(1)}(T_{(0,1,1)}) = \gcd(c - 1, q - 1) \ge 1$ (so $d_{\max} = 1$). Since $N_c^{(1)} = q - 1$ if and only if $c \equiv 1 \pmod{q - 1}$, the exact minimal period is $q - 1$.
+\end{proof}
+
+\begin{proposition}[$T_{(0,1,0)}$, $T_{(1,0,0)}$, and $T_{(1,x,0)}$ for $x \in \F_q \setminus \{0, 1, -1\}$]
+\label{prop:T010-T1x0}
+For every finite field $F = \F_q$, each of the trees $T_{(0,1,0)}$, $T_{(1,0,0)}$, and $T_{(1,x,0)}$ with $x \in \F_q \setminus \{0, 1, -1\}$ has virtual depth $d_{\max} = 1$, exact non-mainline branch size
+\[
+  N_c^{(1)} = 1 + \gcd(2, c + 1, q - 1) + \gcd(c - 3, q - 1) \qquad (\forall c \ge 4),
+\]
+and exact minimal period $q - 1$.
+\end{proposition}
+
+\begin{proof}
+First, reversing multiplication $x *_{\mathrm{op}} y := y x$ defines an isomorphism of maximal coclass trees $T_{(1,0,0)} \cong T_{(0,1,0)}$, so it suffices to consider $T_{(0,1,0)}$ and $T_{(1,x,0)}$ ($x \in \F_q \setminus \{0, 1, -1\}$).
+
+\emph{Step 1 (Virtual depth equals $1$).} For $T_{(0,1,0)}$, $R = 0$ gives $u_L = 1$, hence $d_{\max} \le 1$ by \eqref{eq:vdep-bound}. For $T_{(1,x,0)}$ with $x \in \F_q \setminus \{0, 1, -1\}$ (where $ta = x b$, $at = b$, $a^2 = 0$), let $\tau \in \cZ_2$ be any depth-$2$ cocycle. Evaluating \eqref{eq:z2}, \eqref{eq:z3}, and \eqref{eq:z4} on $(a, a)$ gives:
+\[
+  x \tau_{NN}(b, a) = S(\tau_{NN}(a, a)), \qquad
+  \tau_{NN}(b, a) = x \tau_{NN}(a, b), \qquad
+  S(\tau_{NN}(a, a)) = \tau_{NN}(a, b).
+\]
+Combining these three equations yields $\tau_{NN}(a, b) = S(\tau_{NN}(a, a)) = x \tau_{NN}(b, a) = x^2 \tau_{NN}(a, b)$, so $(x^2 - 1)\tau_{NN}(a, b) = 0$. Since $x \notin \{1, -1\}$, we have $x^2 \neq 1$, forcing $\tau_{NN}(a, b) = \tau_{NN}(b, a) = S(\tau_{NN}(a, a)) = 0$, and hence $\tau_{NN}^{(1)}(a, a) = 0$. Similarly, \eqref{eq:z5} on $b$ gives $S(\tau_{tN}(b) - \tau_{Nt}(b)) = 0$, so $\tau_{tN}^{(1)}(b) = \tau_{Nt}^{(1)}(b)$, while \eqref{eq:z5} on $a$ at coordinate $1$ gives $x \tau_{Nt}^{(1)}(b) - \tau_{tN}^{(1)}(b) = 0$, hence $(x - 1)\tau_{Nt}^{(1)}(b) = 0$. Since $x \neq 1$, $\tau_{tN}^{(1)}(b) = \tau_{Nt}^{(1)}(b) = 0$. As we show in Step~2 below, the depth-$1$ projection $\pi_2(\tau)$ is completely determined modulo coboundaries by $(\tau_{NN}^{(1)}(a, a), \tau_{Nt}^{(1)}(b))$, so $\pi_2(\tau) \sim_{c, 1} 0$ (mainline). Thus no non-mainline depth-$1$ algebra in $\cB_c$ ($c \ge 4$) has any depth-$2$ descendant, proving $d_{\max} \le 1$.
+
+\emph{Step 2 (Exact depth-$1$ branch size and period).} Let $c \ge 4$ and $d = 1$. Consider $T_{(1,x,0)}$ with $x \in \F_q \setminus \{0, 1\}$ (including $x = -1$ when $p > 2$, which we will also reuse in Proposition~\ref{prop:T1m10}). By \eqref{eq:z2} to \eqref{eq:z5}, $\tau_{NN}(a, b) = \tau_{NN}(b, a) = \tau_{NN}(b, b) = 0$ and $\tau_{tN}(b) = x \tau_{Nt}(b)$. Thus $\dim_F \cZ_1 = 4$ with coordinates $(\tau_{NN}(a, a), \tau_{tN}(a), \tau_{Nt}(a), \tau_{Nt}(b))$. In $\cP_1$, $M(a) = \mu a + \nu b$, $M(b) = \alpha_1 \mu b$ ($\alpha_1, \mu \in \F_q^\times$, $\nu \in \F_q$), $\gamma \in N$ is free, and pre-tail equations yield $\tilde{\beta}_{b, 1} = 0$, $\alpha_1 \tilde{\beta}_{a, 1} = x \tilde{\beta}_{b, 2} = \tilde{\beta}_{b, 2}$ (forcing $\tilde{\beta}_{a, 1} = \tilde{\beta}_{b, 2} = 0$ since $x \neq 1$), leaving $\tilde{\beta}_{a, 2}$ free. Now $\hat{\beta}_b$ shifts $(\tau_{tN}(a), \tau_{Nt}(a))$ by $(-x \hat{\beta}_b, -\hat{\beta}_b)$ while $\tilde{\beta}_{a, 2}$ shifts it by $(\alpha_1 \tilde{\beta}_{a, 2}, \alpha_1 \tilde{\beta}_{a, 2})$. Since $x \neq 1$, these two vectors span $\F_q^2$ and eliminate both $\tau_{tN}(a)$ and $\tau_{Nt}(a)$ completely, leaving the two invariant coordinates $u := \tau_{NN}(a, a)$ and $v := \tau_{Nt}(b)$. By Lemma~\ref{lem:decouple} (noting $\tau_{NN}(a, b) = \tau_{NN}(b, a) = 0$, so $\gamma$ acts trivially on $(u, v)$):
+\[
+  \alpha_1^{c+1} u = \mu^2 u', \qquad \alpha_1^{c+1} v = \alpha_1 (\alpha_1 \mu) v' \implies (u, v) = \bigl(\mu^2 \alpha_1^{-(c+1)} u',\; \mu \alpha_1^{1 - c} v'\bigr).
+\]
+For $T_{(0,1,0)}$, the identical computation eliminates $\tau_{tN}(a)$ (via $\hat{\beta}_b$) and $\tau_{Nt}(a)$ (via $\tilde{\beta}_{a, 2}$), leaving $(u, v) := (\tau_{NN}(a, a), \tau_{tN}(b))$ with the exact same action $(u, v) \mapsto (\mu^2 \alpha_1^{-(c+1)} u, \mu \alpha_1^{1-c} v)$. Applying Lemma~\ref{lem:snf} with $(k_1, k_2, \ell_1, \ell_2) = (2, -(c+1), 1, 1-c)$ gives $k_1 \ell_2 - k_2 = 2(1 - c) + (c + 1) = 3 - c$, hence
+\[
+  N_c^{(1)} = 1 + \gcd(2, c + 1, q - 1) + \gcd(c - 3, q - 1) \ge 3 \qquad (\forall c \ge 4).
+\]
+In particular $d_{\max} = 1$. If $q = 2$, then $q - 1 = 1$, so the minimal period is $1 = q - 1$ immediately. For $q \ge 3$, fix any $c^* \ge 4$ with $c^* \equiv 3 \pmod{q - 1}$. Then $\gcd(c^* - 3, q - 1) = q - 1$, and moreover $\gcd(2, c^* + 1, q - 1) = \gcd(2, q - 1)$ (if $p = 2$ then $q - 1$ is odd and both sides equal $1$; if $p > 2$ then $q - 1$ is even, so $c^*$ is odd and $2 \mid (c^* + 1)$). Thus $N_c^{(1)}$ achieves its strict maximum $1 + \gcd(2, q - 1) + (q - 1)$ uniquely at $c \equiv 3 \pmod{q - 1}$, proving that the exact minimal period is $q - 1$.
+\end{proof}
+
+\begin{proposition}[$T_{(0,0,0)}$]
+\label{prop:T000}
+For every finite field $F = \F_q$, the tree $T_{(0,0,0)}$ has virtual depth $d_{\max} = 1$ and exact minimal period $q - 1$.
+\end{proposition}
+
+\begin{proof}
+Since $s = L = R = 0$, we have $u_L = u_R = 1$, hence $d_{\max} \le 1$ by \eqref{eq:vdep-bound}, and by Theorem~\ref{thm:main-periodicity} the minimal period divides $q - 1$ for $c \ge 4$. At $d = 1$, all cocycle equations \eqref{eq:z1} to \eqref{eq:z5} vanish identically, so $\cZ_1 = \operatorname{Bil}(N \times N, F) \oplus \operatorname{Hom}_F(N, F)^2 \cong M_2(F) \oplus F^2 \oplus F^2$. Pre-tail $\tilde{\beta}_{i, 2}$ ($i = 1, 2$) shifts $(\tau_{tN}(b_i), \tau_{Nt}(b_i))$ by $(\alpha_1 \tilde{\beta}_{i, 2}, \alpha_1 \tilde{\beta}_{i, 2})$, leaving the quotient coordinates $(B, w) \in M_2(F) \oplus F^2$ where $B_{ij} := \tau_{NN}(b_i, b_j)$ and $w_i := \tau_{tN}(b_i) - \tau_{Nt}(b_i)$. By Lemma~\ref{lem:decouple}, the group $G := \F_q^\times \times \GL_2(F) \times F^2$ acts on $(B, w)$ by
+\[
+  (\alpha_1, M, \gamma) \cdot (B, w) = \bigl(\alpha_1^{-(c+1)} M^T B M,\; \alpha_1^{-c} M^T w + \alpha_1^{-(c+1)} M^T (B - B^T) \gamma\bigr).
+\]
+This action preserves the partition of $M_2(F) \oplus F^2$ into two disjoint subsets according to whether $B$ is non-symmetric ($B \neq B^T$) or symmetric ($B = B^T$):
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \emph{Non-symmetric stratum ($B \neq B^T$).} Write $k(B) := B_{12} - B_{21} \in \F_q^\times$. Then $B - B^T = k(B) J$ where $J = \bigl(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\bigr)$ is invertible in every characteristic (including $p = 2$). Hence as $\gamma$ varies over $F^2$, $\alpha_1^{-(c+1)} M^T (B - B^T) \gamma$ covers all of $F^2$, so every orbit has a representative with $w = 0$. Moreover, $k(\alpha_1^{-(c+1)} M^T B M) = \alpha_1^{-(c+1)} \det(M) k(B)$, so scaling $M$ puts $k(B) = 1$, and the remaining stabilizer action on $X_1 := \{B \in M_2(F) : B_{12} - B_{21} = 1\}$ is $B \mapsto \det(M)^{-1} M^T B M$ for $M \in \GL_2(F)$ with $\det(M) \in H'_c := \{\alpha_1^{c+1} : \alpha_1 \in \F_q^\times\}$. Because scaling $M \mapsto \mu M$ multiplies $\det(M)$ by $\mu^2$ while acting trivially on $\det(M)^{-1} M^T B M$, the effective group acting on $X_1$ is
+  \[
+    G_1(c) := \bigl\{M \in \GL_2(F) : \det(M) \in H'_c \cdot (\F_q^\times)^2\bigr\} \le \GL_2(F).
+  \]
+  If $p = 2$, then $(\F_q^\times)^2 = \F_q^\times$, so $G_1(c) = \GL_2(F)$ is constant in $c$. If $p > 2$, then $G_1(c) = \{M : \det(M) \in (\F_q^\times)^2\}$ whenever $c + 1$ is even (in particular at every $c^* \ge 4$ with $c^* \equiv 1 \pmod{q - 1}$, since $q - 1$ is even), and $G_1(c) = \GL_2(F)$ whenever $c + 1$ is odd. Fixing any $c^* \ge 4$ with $c^* \equiv 1 \pmod{q - 1}$, since a subgroup always has at least as many orbits as the full group, the number of orbits $O_1(c)$ in the non-symmetric stratum satisfies $O_1(c) \le O_1(c^*)$ for every $c \ge 4$.
+  \item \emph{Symmetric stratum ($B = B^T$).} Here $B - B^T = 0$, so $\gamma$ acts trivially. Substituting $M' := \alpha_1^{-c} M \in \GL_2(F)$, the action of $(\alpha_1, M') \in \F_q^\times \times \GL_2(F)$ on $\Sym_2(F) \times F^2$ becomes
+  \[
+    (B, w) \longmapsto \bigl(\alpha_1^{c - 1} (M')^T B M',\; (M')^T w\bigr).
+  \]
+  Let $H_c := \{\alpha_1^{c - 1} : \alpha_1 \in \F_q^\times\} \le \F_q^\times$. Thus the orbits of $G$ on $\Sym_2(F) \times F^2$ are obtained from the $\GL_2(F)$-orbits by taking the further quotient under the scaling action of $H_c$ on the first coordinate $B \mapsto \lambda B$. Note that $(B_0, w_0) \neq (0, 0)$ (defined below) always yields a nonzero symmetric orbit, so $O_2(c) \ge 1$ for every $c \ge 4$. At $c^* \equiv 1 \pmod{q - 1}$, $H_{c^*} = \{1\}$, so no $\GL_2(F)$-orbits merge. For any $c \not\equiv 1 \pmod{q - 1}$, there exists $\lambda \in H_c \setminus \{1\}$; consider the two pairs $(B_0, w_0)$ and $(\lambda B_0, w_0)$ where $B_0 = \bigl(\begin{smallmatrix} 1 & 0 \\ 0 & 0 \end{smallmatrix}\bigr)$ and $w_0 = (1, 0)^T$. Any $M' \in \GL_2(F)$ fixing $w_0$ under $(M')^T w_0 = w_0$ has first column $(1, 0)^T$, so the $(1, 1)$-entry of $(M')^T B_0 M'$ is $1^2 = 1 \neq \lambda$. Hence $(B_0, w_0)$ and $(\lambda B_0, w_0)$ lie in distinct $\GL_2(F)$-orbits that merge under $H_c$. Therefore the number of nonzero symmetric orbits satisfies the strict inequality $O_2(c) < O_2(c^*)$ for every $c \ge 4$ with $c \not\equiv 1 \pmod{q - 1}$.
+\end{enumerate}
+Combining both strata gives $N_c^{(1)}(T_{(0,0,0)}) = O_1(c) + O_2(c) \ge 1$ (so $d_{\max} = 1$). If $q = 2$, the period divides $q - 1 = 1$, so the minimal period is $1 = q - 1$. For $q \ge 3$, $N_c^{(1)}(T_{(0,0,0)}) < O_1(c^*) + O_2(c^*) = N_{c^*}^{(1)}(T_{(0,0,0)})$ for every $c \ge 4$ with $c \not\equiv 1 \pmod{q - 1}$; because $N_c^{(1)}$ attains its strict maximum uniquely at $c \equiv 1 \pmod{q - 1}$ while $T_{(0,0,0)}$ has period dividing $q - 1$, its exact minimal period is $q - 1$.
+\end{proof}
+
+\subsection{The Depth-2 Trees \texorpdfstring{$T_{(1,-1,0)}$ ($p > 2$) and $T_{(1,1,0)}$ (All $p$)}{T\_(1,-1,0) and T\_(1,1,0)}}
+\label{subsec:depth2}
+
+\begin{proposition}[$T_{(1,-1,0)}$ for $p > 2$]
+\label{prop:T1m10}
+Let $F = \F_q$ ($q = p^f$) have odd characteristic $p > 2$. The tree $T_{(1,-1,0)}$ has virtual depth $d_{\max} = 2$, exact non-mainline depth-$1$ branch size
+\[
+  N_c^{(1)}(T_{(1,-1,0)}) = 1 + \gcd(2, c + 1, q - 1) + \gcd(c - 3, q - 1) \qquad (\forall c \ge 5),
+\]
+exact non-mainline depth-$2$ branch size
+\[
+  N_c^{(2)}(T_{(1,-1,0)}) =
+  \begin{cases}
+    1 & \text{if } c \text{ is even and } p \nmid (c + 1), \\
+    2 & \text{if } c \text{ is odd and } p \nmid (c + 1), \\
+    3 & \text{if } c \text{ is even and } p \mid (c + 1), \\
+    4 & \text{if } c \text{ is odd and } p \mid (c + 1)
+  \end{cases}
+  \qquad (\forall c \ge 5),
+\]
+and exact minimal period $p(q - 1)$.
+\end{proposition}
+
+\begin{proof}
+Since $r = 2$, $d_{\max} \le 2$ by \eqref{eq:vdep-bound}, and by Theorem~\ref{thm:main-periodicity} the minimal period divides $p^{\lceil \log_p 2 \rceil}(q - 1) = p(q - 1)$ for $c \ge c_0 = 5$. The depth-$1$ formula $N_c^{(1)}(T_{(1,-1,0)})$ was already established in Step~2 of Proposition~\ref{prop:T010-T1x0} (which held for all $x \in \F_q \setminus \{0, 1\}$, including $x = -1$ when $p > 2$), and its exact minimal period is $q - 1$.
+
+Now take $c \ge 5$ and $d = 2$ in $T_{(1,-1,0)}$ ($at = b$, $ta = -b$, $a^2 = 0$). Evaluating \eqref{eq:z1} to \eqref{eq:z5} on $(a, b)$ gives:
+\begin{itemize}[leftmargin=1.6em]
+  \item $\tau_{NN}(b, b) = 0$; from \eqref{eq:z2}, \eqref{eq:z3}, \eqref{eq:z4} on $(a, a)$, $\tau_{NN}(a, b) = S(\tau_{NN}(a, a))$ and $\tau_{NN}(b, a) = -S(\tau_{NN}(a, a))$;
+  \item from \eqref{eq:z5} on $b$, $S(\tau_{tN}(b) - \tau_{Nt}(b)) = 0$, while \eqref{eq:z5} on $a$ at coordinate~$1$ gives $-\tau_{Nt}^{(1)}(b) - \tau_{tN}^{(1)}(b) = 0$; since $p > 2$, these force $\tau_{tN}^{(1)}(b) = \tau_{Nt}^{(1)}(b) = 0$, while coordinate~$2$ of \eqref{eq:z5} on $a$ gives $\tau_{Nt}^{(2)}(b) + \tau_{tN}^{(2)}(b) = \tau_{tN}^{(1)}(a) - \tau_{Nt}^{(1)}(a)$.
+\end{itemize}
+In $\cP_2$, pre-tail conditions give $\tilde{\beta}_{b, 1} = 0$ and $\alpha_1 \tilde{\beta}_{a, 1} = -\tilde{\beta}_{b, 2} = \tilde{\beta}_{b, 2}$, forcing $\tilde{\beta}_{a, 1} = \tilde{\beta}_{b, 2} = 0$ (as $p > 2$), while $\tilde{\beta}_{a, 2}$ is free. Meanwhile, $\hat{\beta}_b = (\hat{\beta}_{b, 1}, \hat{\beta}_{b, 2})$ shifts $(\tau_{tN}(a), \tau_{Nt}(a))$ by $(+\hat{\beta}_b, -\hat{\beta}_b)$ and $(\tau_{tN}(b), \tau_{Nt}(b))$ by $(\alpha_1 S\hat{\beta}_b, \alpha_1 S\hat{\beta}_b)$, while $\tilde{\beta}_{a, 2}$ shifts both $\tau_{tN}(a)$ and $\tau_{Nt}(a)$ by the same vector $(\alpha_1 \tilde{\beta}_{a, 2}, \alpha_2 \tilde{\beta}_{a, 2}) \in F^2$ and $\hat{\beta}_{a, 1}$ shifts both $\tau_{tN}^{(2)}(a)$ and $\tau_{Nt}^{(2)}(a)$ equally by $\alpha_1 \hat{\beta}_{a, 1}$. Since $p > 2$, these translations eliminate $\tau_{tN}(a)$ and $\tau_{Nt}(a)$ completely, which forces $\tau_{tN}^{(2)}(b) + \tau_{Nt}^{(2)}(b) = 0$. Every $\tau \in \cZ_2$ is therefore equivalent to a normal form $B_c(u_0, u_1, v_1)$ parametrized by $(u_0, u_1, v_1) \in \F_q^3$:
+\begin{align*}
+  a^2 &= u_0 t^{c+1} + u_1 t^{c+2}, &
+  ab &= u_0 t^{c+2}, &
+  ba &= -u_0 t^{c+2}, &
+  b^2 &= 0, \\
+  ta &= -b, &
+  at &= b, &
+  tb &= v_1 t^{c+2}, &
+  bt &= -v_1 t^{c+2}.
+\end{align*}
+Its depth-$1$ projection has coordinates $(u_0, 0)$ (since $\tau_{Nt}^{(1)}(b) = 0$), so $B_c(u_0, u_1, v_1)$ lies in $\cB_c$ (non-mainline) if and only if $u_0 \neq 0$.
+
+Now apply an arbitrary isomorphism $\phi$ with $\phi(t) = \alpha_1 t + \alpha_2 t^2 + \alpha_3 t^3 + \gamma_0 a + \gamma_1 b$, $\phi(a) = \mu a + \nu b + \tilde{\beta}_{a,2} t^c + \hat{\beta}_a$, and $\phi(b) = \alpha_1 \mu b + \hat{\beta}_b$ between $B_c(u_0, u_1, v_1)$ and $B_c(u'_0, u'_1, v'_1)$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item Expanding $\phi(a)^2$ cancels $\mu \nu (ab + ba) = \mu \nu (u'_0 - u'_0) t^{c+2} = 0$, leaving $\phi(a)^2 = \mu^2 (u'_0 t^{c+1} + u'_1 t^{c+2})$. Equating with $\phi(u_0 t^{c+1} + u_1 t^{c+2}) = u_0(\alpha_1^{c+1} t^{c+1} + (c+1)\alpha_1^c \alpha_2 t^{c+2}) + u_1 \alpha_1^{c+2} t^{c+2}$ yields
+  \[
+    \alpha_1^{c+1} u_0 = \mu^2 u'_0, \qquad
+    \alpha_1^{c+2} u_1 = \mu^2 u'_1 - (c + 1)\alpha_1^c \alpha_2 u_0.
+  \]
+  \item Since $p > 2$, the relations $\phi(t)\phi(a) = -\phi(b)$ and $\phi(a)\phi(t) = \phi(b)$ uniquely determine $\tilde{\beta}_{a, 2} = -\alpha_1^{-1} \gamma_0 \mu u'_0$, $\hat{\beta}_{a, 1}$, $\hat{\beta}_{b, 1} = 0$, and $\hat{\beta}_{b, 2}$ for any choice of $(\alpha_1, \alpha_2, \mu, \nu, \gamma_0, \gamma_1)$. Then $\phi(t)\phi(b) = -\phi(b)\phi(t) = (\alpha_1^2 \mu v'_1 + \gamma_0 \alpha_1 \mu u'_0) t^{c+2}$, and equating with $\phi(v_1 t^{c+2}) = \alpha_1^{c+2} v_1 t^{c+2}$ yields $\alpha_1^{c+2} v_1 = \alpha_1^2 \mu v'_1 + \gamma_0 \alpha_1 \mu u'_0$.
+\end{enumerate}
+For $u_0 \neq 0$, there are $\gcd(2, c + 1, q - 1)$ non-mainline depth-$1$ orbits ($1$ if $c$ is even, $2$ if $c$ is odd). For each such orbit (fixing $u'_0 = u_0 \neq 0$), varying $\gamma_0 \in \F_q$ freely eliminates $v_1$ (setting $v_1 = 0$), and the remaining equation for $u_1$ is
+\[
+  \alpha_1^{c+2} u_1 = \mu^2 u'_1 - (c + 1)\alpha_1^c \alpha_2 u_0, \qquad \text{with } \mu^2 = \alpha_1^{c+1}.
+\]
+\begin{itemize}[leftmargin=1.6em]
+  \item If $p \nmid (c + 1)$, then $(c + 1) \neq 0$ in $\F_q$, so varying $\alpha_2 \in \F_q$ kills $u_1$ completely, giving exactly $1$ depth-$2$ child per orbit ($N_c^{(2)} = 1$ if $c$ is even, $N_c^{(2)} = 2$ if $c$ is odd).
+  \item If $p \mid (c + 1)$, then $(c + 1) = 0$ in $\F_q$, so $\alpha_2$ drops out and the action becomes $u_1 = \alpha_1^{-1} u'_1$, subject to $\alpha_1^{c+1} = \mu^2$:
+  \begin{itemize}[leftmargin=1.4em]
+    \item if $c$ is odd ($c + 1$ even), every $\alpha_1 \in \F_q^\times$ admits $\mu = \alpha_1^{(c+1)/2}$, so $u_1 \mapsto \alpha_1^{-1} u_1$ has $2$ orbits ($\{0\}$ and $\F_q^\times$) on each of the $2$ depth-$1$ orbits, giving $N_c^{(2)} = 4$;
+    \item if $c$ is even ($c + 1$ odd), $\alpha_1^{c+1} = \mu^2$ forces $\alpha_1 \in (\F_q^\times)^2$, so $u_1 \mapsto \alpha_1^{-1} u_1$ has $3$ orbits ($\{0\}$, squares, non-squares) on the single depth-$1$ orbit, giving $N_c^{(2)} = 3$.
+  \end{itemize}
+\end{itemize}
+In particular $d_{\max} = 2$. Let $k \ge 1$ be the exact minimal period of $T_{(1,-1,0)}$. Then $(q - 1) \mid k$ (from $N_c^{(1)}$) and $k \mid p(q - 1)$ (by Theorem~\ref{thm:main-periodicity}). Moreover, since $N_c^{(2)} \in \{3, 4\}$ when $p \mid (c + 1)$ and $N_c^{(2)} \in \{1, 2\}$ when $p \nmid (c + 1)$, we must have $p \mid k$. Since $\gcd(p, q - 1) = \gcd(p, p^f - 1) = 1$, it follows that $k = p(q - 1)$.
+\end{proof}
+
+\begin{proposition}[$T_{(1,1,0)}$ for all finite fields $\F_q$]
+\label{prop:T110}
+Let $F = \F_q$ ($q = p^f$) be any finite field (characteristic $p = 2$ or $p > 2$). The tree $T_{(1,1,0)}$ has virtual depth $d_{\max} = 2$, exact non-mainline depth-$1$ branch size
+\[
+  N_c^{(1)}(T_{(1,1,0)}) = 1 + \gcd(2, c + 1, q - 1) + \gcd(c - 1, q - 1) \qquad (\forall c \ge 5),
+\]
+exact non-mainline depth-$2$ child-multiplicity multiset (for all $c \ge 5$) given by:
+\begin{itemize}[leftmargin=1.8em]
+  \item $1$ orbit of Type~I ($u_0 = 0, w_0 \neq 0$) with $1 + \gcd(c - 2, q - 1)$ depth-$2$ children;
+  \item $\gcd(2, c + 1, q - 1)$ orbits of Type~II ($u_0 \neq 0, w_0 = 0$), each having $1 + \gcd(c+1, q-1)/\gcd(2, c+1, q-1)$ depth-$2$ children when $p > 2$ or ($p = 2$ and $c$ is even), and $q + 1 + \gcd((c+1)/2, q-1)$ depth-$2$ children when $p = 2$ and $c$ is odd;
+  \item $\gcd(c - 1, q - 1)$ orbits of Type~III ($u_0 \neq 0, w_0 \neq 0$), each having $1$ depth-$2$ child if $p \nmid (c - 3)$ and $1 + (q - 1)/\gcd(c - 1, q - 1)$ depth-$2$ children if $p \mid (c - 3)$;
+\end{itemize}
+and exact minimal period $p(q - 1)$.
+\end{proposition}
+
+\begin{proof}
+In $A_\infty(1, 1, 0)$, $ta = at = b$ and $a^2 = 0$, so $d_{\max} \le 2$ by \eqref{eq:vdep-bound} and the minimal period divides $p(q - 1)$ for $c \ge 5$ by Theorem~\ref{thm:main-periodicity}. Evaluating \eqref{eq:z1} to \eqref{eq:z5} at $d = 2$ yields $\tau_{NN}(b, b) = 0$, $\tau_{NN}(a, b) = \tau_{NN}(b, a) = S(\tau_{NN}(a, a))$, $\tau_{tN}^{(1)}(b) = \tau_{Nt}^{(1)}(b)$, and $\tau_{Nt}^{(2)}(b) - \tau_{tN}^{(2)}(b) = \tau_{Nt}^{(1)}(a) - \tau_{tN}^{(1)}(a)$. In $\cP_2$, pre-tail conditions give $\tilde{\beta}_{b, 1} = 0$ and $\tilde{\beta}_{b, 2} = \alpha_1 \tilde{\beta}_{a, 1}$, with $\tilde{\beta}_{a, 1}, \tilde{\beta}_{a, 2}$ free. Combining $\tilde{\beta}_{a, 1}$ (which kills $\tau_{tN}^{(1)}(b) = \tau_{Nt}^{(1)}(b)$), $\hat{\beta}_{b, 1}$ (which kills $\tau_{tN}^{(2)}(b)$), $\tilde{\beta}_{a, 2}$ (which kills $\tau_{tN}^{(1)}(a)$), and $\hat{\beta}_{b, 2}$ (which kills $\tau_{tN}^{(2)}(a)$) reduces every cocycle in $\cZ_2$ to the four-parameter normal form $B_c(u_0, u_1, w_0, w_1)$ with $(u_0, u_1, w_0, w_1) \in \F_q^4$:
+\begin{align*}
+  a^2 &= u_0 t^{c+1} + u_1 t^{c+2}, &
+  ab = ba &= u_0 t^{c+2}, &
+  b^2 &= 0, \\
+  ta &= b, &
+  at &= b + w_0 t^{c+1} + w_1 t^{c+2}, &
+  tb &= 0, &
+  bt &= w_0 t^{c+2}.
+\end{align*}
+Consider an arbitrary isomorphism $\phi \colon B_c(u_0, u_1, w_0, w_1) \xrightarrow{\sim} B_c(u'_0, u'_1, w'_0, w'_1)$ of the form \eqref{eq:phi-form} with $\phi(t) = \alpha_1 t + \alpha_2 t^2 + \alpha_3 t^3 + \gamma_0 a + \gamma_1 b$ and $\phi(a) = \mu a + \nu b + s_0 t^{c-1} + s_1 t^c + h_0 t^{c+1} + h_1 t^{c+2}$. The relation $\phi(b) = \phi(t)\phi(a)$ uniquely determines $\phi(b) = \alpha_1 \mu b + \alpha_1 s_0 t^c + k_0 t^{c+1} + k_1 t^{c+2}$ with $k_0 = \alpha_1 s_1 + \alpha_2 s_0 + \gamma_0 \mu u'_0$. Then $\phi(t)\phi(b) = 0$ imposes $\alpha_1^2 s_0 = 0$ (hence $s_0 = 0$) and $\alpha_1 k_0 + \gamma_0 \alpha_1 \mu u'_0 = 0$ (hence $k_0 = -\gamma_0 \mu u'_0$, which is satisfied by taking $\alpha_1 s_1 = -2 \gamma_0 \mu u'_0$, uniquely determining $s_1$ for $p > 2$ and imposing no constraint on $s_1$ for $p = 2$). Using $a b = b a$, $t^2 a = t b = 0$, and $a t^2 = (b + w'_0 t^{c+1}) t = 2 w'_0 t^{c+2}$ in the codomain, the commutator $[\phi(a), \phi(t)] = \phi(a)\phi(t) - \phi(b)$ (substituting $\mu w'_0 = \alpha_1^c w_0$ from \eqref{eq:T110-d1} into $2 \mu \alpha_2 w'_0 - (c + 1)\alpha_1^c \alpha_2 w_0 = (1 - c)\alpha_1^c \alpha_2 w_0$) and square $\phi(a)^2$ give:
+\begin{align}
+  \alpha_1^{c+1} u_0 &= \mu^2 u'_0, &
+  \alpha_1^{c+1} w_0 &= \alpha_1 \mu w'_0, \label{eq:T110-d1} \\
+  \alpha_1^{c+2} u_1 &= \mu^2 u'_1 + 2 \mu \nu u'_0 - (c + 1)\alpha_1^c \alpha_2 u_0, &
+  \alpha_1^{c+2} w_1 &= \alpha_1 \mu w'_1 + \alpha_1 \nu w'_0 + (1 - c)\alpha_1^c \alpha_2 w_0, \label{eq:T110-d2}
+\end{align}
+while $\phi(b)\phi(t) = (\alpha_1^2 \mu w'_0 + \alpha_1 k_0 + \gamma_0 \alpha_1 \mu u'_0) t^{c+2} = \alpha_1^2 \mu w'_0 t^{c+2} = \alpha_1^{c+2} w_0 t^{c+2}$ holds automatically by $k_0 = -\gamma_0 \mu u'_0$.
+
+At depth~$1$, \eqref{eq:T110-d1} is $(u_0, w_0) = (\mu^2 \alpha_1^{-(c+1)} u'_0, \mu \alpha_1^{-c} w'_0)$. Lemma~\ref{lem:snf} with $(k_1, k_2, \ell_1, \ell_2) = (2, -(c+1), 1, -c)$ yields $k_1 \ell_2 - k_2 = 1 - c$, hence $N_c^{(1)}(T_{(1,1,0)}) = 1 + \gcd(2, c+1, q-1) + \gcd(c-1, q-1)$, with exact minimal period $q - 1$ (attaining its unique maximum at $c \equiv 1 \pmod{q - 1}$).
+
+At depth~$2$, we evaluate \eqref{eq:T110-d2} on each of the three depth-$1$ orbit types:
+\begin{itemize}[leftmargin=1.6em]
+  \item \emph{Type~I ($u_0 = 0, w_0 \neq 0$, $1$ orbit):} Fix $w'_0 = w_0 = 1$, so the stabilizer satisfies $\mu = \alpha_1^c$ with $\alpha_1 \in \F_q^\times$ free. In \eqref{eq:T110-d2}, $\nu$ kills $w_1$ completely while $u_1 = \alpha_1^{c-2} u'_1$, yielding $1 + \gcd(c - 2, q - 1)$ orbits.
+  \item \emph{Type~II ($u_0 \neq 0, w_0 = 0$, $\gcd(2, c+1, q-1)$ orbits):} Fix $u'_0 = u_0 \neq 0$, so the stabilizer satisfies $\mu^2 = \alpha_1^{c+1}$. In \eqref{eq:T110-d2}, $w_1 = \mu \alpha_1^{-(c+1)} w'_1 = \mu^{-1} w'_1$. The subgroup $\{\mu \in \F_q^\times : \exists \alpha_1,\; \mu^2 = \alpha_1^{c+1}\}$ has index $\iota := \gcd(c+1, q-1) / \gcd(2, c+1, q-1)$ in $\F_q^\times$. If $p > 2$, then $2 \mu u'_0 \neq 0$ so $\nu$ kills $u_1$ completely, giving $1 + \iota$ orbits. If $p = 2$, then $2 = 0$ so $\nu$ drops out of $u_1$; when $c$ is even ($c+1$ odd), $\alpha_2$ kills $u_1$, giving $1 + \iota$ orbits; when $c$ is odd ($c+1$ even), $\alpha_2$ also drops out of $u_1$, and since $q - 1$ is odd we have $\mu = \alpha_1^{(c+1)/2}$, acting on $(u_1, w_1)$ by $(\alpha_1^{-1} u_1, \alpha_1^{-(c+1)/2} w_1)$ as $\alpha_1$ ranges over $\F_q^\times$. Counting the four strata $(0,0)$, $(\F_q^\times, 0)$, $(0, \F_q^\times)$, and $(\F_q^\times, \F_q^\times)$ gives $1 + 1 + \gcd((c+1)/2, q-1) + (q - 1) = q + 1 + \gcd((c+1)/2, q-1)$ orbits.
+  \item \emph{Type~III ($u_0 \neq 0, w_0 \neq 0$, $g := \gcd(c - 1, q - 1)$ orbits):} Fix $(u'_0, w'_0) = (u_0, w_0)$. The stabilizer satisfies $\mu = \alpha_1^c$ and $\mu^2 = \alpha_1^{c+1}$, which is equivalent to $\alpha_1^{c-1} = 1$ and $\mu = \alpha_1$ (a subgroup of $\F_q^\times$ of order $g$). The linear shift in \eqref{eq:T110-d2} from $(\nu, \alpha_2)$ has $2 \times 2$ matrix
+  \[
+    J_c := \begin{pmatrix} 2 \mu u_0 & -(c + 1)\alpha_1^c u_0 \\ \alpha_1 w_0 & (1 - c)\alpha_1^c w_0 \end{pmatrix}.
+  \]
+  Since $\mu = \alpha_1$ on the stabilizer, $\det(J_c) = \alpha_1^{c+1} u_0 w_0 \bigl(2(1 - c) + (c + 1)\bigr) = \alpha_1^{c+1} u_0 w_0 (3 - c)$. Since $\alpha_1 w_0 \neq 0$, $J_c$ has rank~$2$ if $p \nmid (c - 3)$ (eliminating both $u_1$ and $w_1$, leaving $1$ child) and rank~$1$ if $p \mid (c - 3)$, where the linear combination $I := u_1 / u_0 - 2 w_1 / w_0 \in \F_q$ is invariant under both $\nu$ and $\alpha_2$ (uniformly for $p = 2$ and $p > 2$) and transforms under the stabilizer ($\mu = \alpha_1$, $\alpha_1^{c-1} = 1$) as $I = \alpha_1^{-1} I'$, splitting into $1 + (q - 1)/g$ orbits.
+\end{itemize}
+Summing over all types, for every $c \ge 5$, replacing $c$ by $c' = c + (q - 1)$ preserves all $\gcd(\cdot, q - 1)$ terms and shifts $c - 3$ by $q - 1 \equiv -1 \not\equiv 0 \pmod p$. Choosing $c \ge 5$ with $p \mid (c - 3)$, we have $p \nmid (c' - 3)$. When $p > 2$, Type~I and Type~II are unchanged while Type~III drops by $g \cdot (q - 1)/g = q - 1$, giving $N_c^{(2)} - N_{c'}^{(2)} = q - 1 \ge 2$. When $p = 2$, $c$ is odd and $c' = c + (q - 1)$ is even (as $q - 1$ is odd), so $\gcd((c + 1)/2, q - 1) = \gcd(c + 1, q - 1) = \gcd(c' + 1, q - 1)$; thus Type~I is unchanged, Type~II drops by $q$, and Type~III drops by $q - 1$, giving $N_c^{(2)} - N_{c'}^{(2)} = 2q - 1 \ge 3$. Hence the minimal period $k$ of $T_{(1,1,0)}$ satisfies $(q - 1) \mid k$ (from $N_c^{(1)}$), $k \mid p(q - 1)$ (by Theorem~\ref{thm:main-periodicity}), and $k \neq q - 1$. Since $p$ is prime, $k = p(q - 1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-coclass2}]
+Propositions~\ref{prop:T001} through~\ref{prop:T110} cover all $q + 4$ maximal coclass trees of $\cG_{\F_q}(2)$:
+\begin{itemize}[leftmargin=1.6em]
+  \item For $p = 2$: $1 = -1$ in $\F_q$, so $\F_q \setminus \{0, 1, -1\}$ has size $q - 2$. Counting trees of virtual depth~$1$: $T_{(0,0,0)}$ ($1$), $T_{(0,0,1)}$ ($1$, with $\odd(q-1) = q-1$ since $q = 2^f$), $T_{(0,1,1)}$ ($1$), $T_{(0,1,0)}$ ($1$), $T_{(1,0,0)}$ ($1$), and $T_{(1,x,0)}$ for $x \in \F_q \setminus \{0, 1\}$ ($q - 2$), totaling $q + 3$ trees of virtual depth~$1$ and exact minimal period $q - 1$, plus $1$ tree ($T_{(1,1,0)}$) of virtual depth~$2$ and exact minimal period $2(q - 1)$.
+  \item For $p > 2$: $1 \neq -1$ in $\F_q$, so $\F_q \setminus \{0, 1, -1\}$ has size $q - 3$. Counting trees: $1 + 1 + 1 + 1 + (q - 3) = q + 1$ trees ($T_{(0,0,0)}, T_{(0,1,1)}, T_{(0,1,0)}, T_{(1,0,0)}$, and $T_{(1,x,0)}$ for $x \neq 0, \pm 1$) of virtual depth~$1$ and exact minimal period $q - 1$; $1$ tree ($T_{(0,0,1)}$) of virtual depth~$1$ and exact minimal period $\odd(q - 1)$; and $2$ trees ($T_{(1,1,0)}, T_{(1,-1,0)}$) of virtual depth~$2$ and exact minimal period $p(q - 1)$.
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:main-coclass2}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Complete virtual depth, non-mainline depth-$1$ branch size ($c \ge 4$, or $c \ge 5$ for depth~$2$; closed-form for all $q + 3$ trees other than $T_{(0,0,0)}$), and exact minimal period of all $q + 4$ maximal coclass trees in $\cG_{\F_q}(2)$ ($q = p^f$), compared with Conjecture~4.31 of~\cite{Moede2016} (Conjecture~5 of~\cite{EM2017}). The entry marked ($\dagger$) repairs item~(2)(b).}
+\label{tab:coclass2-summary}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Tree $T_{(\alpha_1,\alpha_2,\alpha_3)}$ & Count ($p=2$ / $p>2$) & $\vdep$ & Exact $N_c^{(1)}$ & Minimal period \\
+\midrule
+$T_{(0,0,0)}$ & $1$ / $1$ & $1$ & Prop.~\ref{prop:T000} & $q - 1$ \\
+$T_{(0,0,1)}$ & $1$ / $1$ & $1$ & $1 + \gcd(3, c+1, q-1) + \gcd(2c-1, q-1)$ & $\odd(q - 1)^{\dagger}$ \\
+$T_{(0,1,1)}$ & $1$ / $1$ & $1$ & $\gcd(c - 1, q - 1)$ & $q - 1$ \\
+$T_{(0,1,0)}, T_{(1,0,0)}$ & $2$ / $2$ & $1$ & $1 + \gcd(2, c+1, q-1) + \gcd(c-3, q-1)$ & $q - 1$ \\
+$T_{(1,x,0)}$ ($x \neq 0, \pm 1$) & $q - 2$ / $q - 3$ & $1$ & $1 + \gcd(2, c+1, q-1) + \gcd(c-3, q-1)$ & $q - 1$ \\
+$T_{(1,1,0)}$ & $1$ / $1$ & $2$ & $1 + \gcd(2, c+1, q-1) + \gcd(c-1, q-1)$ & $p(q - 1)$ \\
+$T_{(1,-1,0)}$ ($p > 2$) & $0$ / $1$ & $2$ & $1 + \gcd(2, c+1, q-1) + \gcd(c-3, q-1)$ & $p(q - 1)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Exact non-mainline depth-$1$ branch counts $N_c^{(1)}(T_{(0,0,1)})$ over one full window $c = 5, \dots, 4 + (q - 1)$ and exact minimal period $\odd(q - 1)$ across prime powers $q \in \{2, 3, 4, 5, 7, 8, 9, 11\}$, illustrating why Eick and Moede's computations for $q \le 5$ suggested period~$1$ for all $p > 2$ while $q = 7$ is the smallest counterexample to Conjecture~4.31(2)(b).}
+\label{tab:T001-values}
+\small
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+Field $\F_q$ & $q - 1$ & Conj.~4.31(2)(b) & Exact period $\odd(q-1)$ & $N_c^{(1)}(T_{(0,0,1)})$ for $c = 5, \dots, 4 + (q - 1)$ \\
+\midrule
+$\F_2$ & $1$ & $1$ ($p = 2$) & $1$ & $3$ \\
+$\F_3$ & $2$ & $1$ & $1$ & $3, 3$ \\
+$\F_4$ & $3$ & $3$ ($p = 2$) & $3$ & $7, 3, 3$ \\
+$\F_5$ & $4$ & $1$ & $1$ & $3, 3, 3, 3$ \\
+$\F_7$ & $6$ & $1$ (refuted) & $3$ & $7, 3, 3, 7, 3, 3$ \\
+$\F_8$ & $7$ & $7$ ($p = 2$) & $7$ & $3, 3, 3, 3, 3, 3, 9$ \\
+$\F_9$ & $8$ & $1$ & $1$ & $3, 3, 3, 3, 3, 3, 3, 3$ \\
+$\F_{11}$ & $10$ & $1$ (refuted) & $5$ & $3, 3, 3, 7, 3, 3, 3, 3, 7, 3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have established complete, unconditional resolutions of the Eick-Moede periodicity conjectures for finite-dimensional nilpotent associative algebras over arbitrary finite fields $F = \F_q$ ($q = p^f$) and arbitrary coclass $r \ge 0$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item Every maximal coclass tree $T$ in $\cG_{\F_q}(r)$ of virtual depth $d_{\max} \le \min(u_L, u_R) \le r$ has root class at most $2r$ (for $r \ge 1$) and is virtually periodic with periodic root of class at most $c_0 = \max(2r, 2r + d_{\max} - 1)$ ($c_0 = 1$ for $r = 0$) and period dividing $P(T) = p^{\lceil \log_p \max(1, d_{\max}) \rceil}(q - 1) \mid p^{\lceil \log_p \max(1, r) \rceil}(q - 1)$, proving Conjecture~1.13 and exponentially sharpening Remark~4.21 of~\cite{Moede2016} (Theorem~\ref{thm:main-periodicity}).
+  \item All isomorphism classes of algebras in $T$ (and hence all finite-dimensional nilpotent associative $\F_q$-algebras of coclass $r$) are described completely and irredundantly by finitely many explicit parametrized $t$-presentations, proving Conjecture~1.14 of~\cite{Moede2016} (Theorem~\ref{thm:main-presentations}).
+  \item All $q + 4$ maximal coclass trees in $\cG_{\F_q}(2)$ have completely determined virtual depths and exact minimal periods, together with explicit closed-form branch sizes for all $q + 3$ trees other than $T_{(0,0,0)}$ (for $c \ge 4$ at depth~$1$ and $c \ge 5$ at depth~$2$) and an exact orbit-stratum decomposition for $T_{(0,0,0)}$ (Theorem~\ref{thm:main-coclass2}), confirming items~(1)(a), (1)(b), (2)(a), and~(2)(c) of Conjecture~4.31 (Conjecture~5 of~\cite{EM2017}) while refuting and repairing item~(2)(b) via the exact period formula $\odd(q - 1)$ for $T_{(0,0,1)}$ (smallest counterexample $q = 7$, period~$3$).
+\end{enumerate}
+
+\appendix
+
+\section{Self-Contained Verification, Lean 4 Formalization, and Reproducibility Manifest}
+\label{app:repro}
+
+All mathematical proofs in Sections~\ref{sec:cocycle}, \ref{sec:proof-main}, and~\ref{sec:coclass2} are completely self-contained and require no external files. To provide independent machine verification of all computational checks, tables, and core number-theoretic and polynomial identities, the companion MIT-licensed repository at
+\begin{center}
+  \texttt{https://github.com/lluiseriksson/eick-moede-periodicity-resolution}
+\end{center}
+supplies four automated verification layers under continuous integration, with LF line endings enforced by \texttt{.gitattributes} and checksum integrity verified by \texttt{sha256sum -c SHA256SUMS}.
+
+\subsection{Automated Verification Scripts and Exact Finite Scope}
+\label{app:scripts}
+
+Table~\ref{tab:repro-manifest} lists every verification script, its exact invocation, and the exact finite scope it certifies (without extrapolating finite computations to universal claims, which are proved analytically in Sections~\ref{sec:cocycle} to~\ref{sec:coclass2}).
+
+\begin{table}[ht]
+\centering
+\caption{Verification scripts, commands, and exact finite coverage in the companion repository.}
+\label{tab:repro-manifest}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{7.4cm}@{}}
+\toprule
+Artifact & Command & Exact verified scope \\
+\midrule
+\texttt{verify/\allowbreak verify\_zero\_float.py} & \texttt{python verify/\allowbreak verify\_zero\_float.py} & Self-audits AST $(0,0,0)$ (zero \texttt{float}, \texttt{complex}, \texttt{ast.Div}); verifies (1A) all $(c+3)^3$ associativity triples and orbit decompositions of $T_{(0,0,1)}$ over $\F_7$ at $c \in \{6, 7, 8\}$; (1B) exact finite-field orbit counts for coclass~$2$ across $q \in \{2, 3, 4, 5, 7, 8, 9, 11\}$ (including direct $\F_q^4$ depth-$2$ orbits for $T_{(1,1,0)}$ at $q \le 5$); (1C) exact $T_{c+P}(\alpha) = T_c(\alpha)$ over $\F_2, \F_3, \F_4, \F_5, \F_7, \F_8, \F_9$ for $d \le 4$; (1D) exact depth-$1,2,3$ branch trees of coclass-$3$ $T_{23}$ over $\F_2$ ($c = 8$ to $15$); (1E) exact coclass-$1$ branch counts for all $q < 20$. \\
+\addlinespace[3pt]
+\texttt{verify/\allowbreak hp\_check.py} & \texttt{python verify/\allowbreak hp\_check.py} & $60$-digit \texttt{mpmath} check (\texttt{HP\_ALL\_PASS}) of $\lceil \log_p d \rceil$ bounds for $11$ primes $p \le 31$ and $2 \le d \le 200$, and Pillai-function period averages across $18$ prime powers $q \le 32$. \\
+\addlinespace[3pt]
+\texttt{verify/\allowbreak check\_tex\_parity.py} & \texttt{python verify/\allowbreak check\_tex\_parity.py} & Parses live cells of Table~\ref{tab:T001-values} in \texttt{paper/main.tex} and verifies exact digit-for-digit parity against \texttt{verify/\allowbreak verification\_certificate.json}. \\
+\addlinespace[3pt]
+\texttt{tests/\allowbreak test\_periodicity.py} & \texttt{pytest -W error -v} & $7$ unit tests including adversarial negative controls: failure of $T_{c + P/p}(\alpha) = T_c(\alpha)$ for $d \ge 2$, failure of period~$1$ for $T_{(0,0,1)}$ over all non-power-of-$2$ odd $q - 1 \le 48$, broken-associativity detection on perturbed $B_8(1, 0)$, depth-$1$ collapse of $T_{(1,x,0)}$ ($x \neq 0, \pm 1$), and $q - 1$ non-periodicity of $T_{(1,1,0)}$ and $T_{(1,-1,0)}$. \\
+\addlinespace[3pt]
+\texttt{lean/\allowbreak EickMoede\allowbreak Periodicity.lean} & \texttt{cd lean \&\& lake build} & Pure-\texttt{Init} Lean~4.36.0 kernel verification of $18$ theorems listed in Section~\ref{app:lean}, with \texttt{-DwarningAsError=true} and axiom audit in \texttt{lean/AuditAxioms.lean}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pure-\texorpdfstring{\texttt{Init}}{Init} Lean 4.36.0 Formalization and Axiom Audit}
+\label{app:lean}
+
+The file \texttt{lean/\allowbreak EickMoede\allowbreak Periodicity.lean} compiles cleanly under Lean~4.36.0 using \texttt{Init} only (zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and flag \texttt{-DwarningAsError=true}). Its exact scope is the formal kernel verification of the structural threshold inequalities, the universal Frobenius truncated-polynomial periodicity theorem modulo $(p, t^d)$, the exact minimal period theorems for the coclass-$2$ branch-size functions, the concrete $\F_7$ non-cube witness, and the prime-power coprimality and depth-$2$ period pinning lemmas. The algebra-theoretic isomorphism reductions in Sections~\ref{sec:cocycle} to~\ref{sec:coclass2} (connecting associative $t$-presentations to $\cZ_d$, $\cP_d$, and the branch-size formulas) are proved analytically in the body of the paper and cross-checked computationally by \texttt{verify/\allowbreak verify\_zero\_float.py}.
+
+As verified by \texttt{lean/AuditAxioms.lean}, all $18$ exported theorems have axiomatic footprint contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$ (with zero \texttt{Classical.choice} and zero \texttt{Lean.ofReduceBool}):
+{\raggedright
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=1pt]
+  \item \texttt{threshold\_bounds} (\texttt{propext, Quot.sound}): proves the four inequalities \eqref{eq:four-ineq} for all $r \ge 1$, $d \le r$, $c \ge \max(2r, 2r + d - 1)$.
+  \item \texttt{pow\_ge\_ceil\_log\_bound} (\texttt{propext, Quot.sound}): proves $d - m + 1 \le p^e$ for all $d \ge 1$, $d \le p^e$, $m \ge 1$.
+  \item \texttt{prime\_dvd\_binom} (\texttt{propext, Quot.sound}): proves $p \mid \binom{p}{k}$ for every prime $p$ and $0 < k < p$.
+  \item \texttt{tpPow\_one\_add\_prime\_mod} (\texttt{propext, Quot.sound}): proves $(1 + q)^p \equiv 1 + q^p \pmod{(p, t^d)}$ for every prime $p$ and truncated polynomial $q$.
+  \item \texttt{tpPow\_one\_add\_prime\_pow\_mod} (\texttt{propext, Quot.sound}): proves $(1 + q)^{p^e} \equiv 1 + q^{p^e} \pmod{(p, t^d)}$ for every prime $p$ and $e \ge 0$.
+  \item \texttt{trunc\_poly\_frobenius\_period} (\texttt{propext, Quot.sound}): proves $(1 + q)^{N + p^e M} \equiv (1 + q)^N \pmod{(p, t^d)}$ for every prime $p$, $d \le p^e$, $q$ with $q(0) = 0$, and $N, M \ge 0$ (the Frobenius polynomial core of Lemma~\ref{lem:frob-fermat}).
+  \item \texttt{oddPart\_odd} (\texttt{propext, Quot.sound}): proves $\odd(n)$ is odd for all $n \ge 1$.
+  \item \texttt{oddPart\_mul\_pow2} (\texttt{propext, Quot.sound}): proves $\exists a,\, n = 2^a \odd(n)$ for all $n \ge 1$.
+  \item \texttt{oddPart\_eq\_one\_iff} (\texttt{propext, Quot.sound}): proves $\odd(n) = 1 \iff \exists a,\, n = 2^a$ for all $n \ge 1$.
+  \item \texttt{T001\_branch\_periodic} (\texttt{propext, Quot.sound}): proves $N_{T_{(0,0,1)}}(q, c + \odd(q - 1)) = N_{T_{(0,0,1)}}(q, c)$ for all $q \ge 2$ and $c \ge 1$.
+  \item \texttt{T001\_minimal\_period} (\texttt{propext, Quot.sound}): proves that any period $k \ge 1$ of $N_{T_{(0,0,1)}}(q, \cdot)$ for $c \ge 4$ satisfies $\odd(q - 1) \mid k$, for all $q \ge 2$.
+  \item \texttt{T001\_F7\_counterexample} (no axioms): verifies $N_{T_{(0,0,1)}}(7, 6) = 3$, $N_{T_{(0,0,1)}}(7, 7) = 3$, $N_{T_{(0,0,1)}}(7, 8) = 7$, and $\odd(6) = 3$.
+  \item \texttt{F7\_noncube\_ratios} (\texttt{propext, Quot.sound}): proves $x^3 \bmod 7 \notin \{2, 3, 5\}$ for all $x \in \N$.
+  \item \texttt{T011\_minimal\_period} (\texttt{propext, Quot.sound}): proves that any period $k \ge 1$ of $\gcd(c - 1, q - 1)$ for $c \ge 4$ satisfies $(q - 1) \mid k$, for all $q \ge 2$.
+  \item \texttt{T010\_minimal\_period} (\texttt{propext, Quot.sound}): proves that any period $k \ge 1$ of $1 + \gcd(2, c+1, q-1) + \gcd(c-3, q-1)$ for $c \ge 4$ satisfies $(q - 1) \mid k$, for all $q \ge 2$.
+  \item \texttt{T110\_d1\_minimal\_period} (\texttt{propext, Quot.sound}): proves that any period $k \ge 1$ of $1 + \gcd(2, c+1, q-1) + \gcd(c-1, q-1)$ for $c \ge 4$ satisfies $(q - 1) \mid k$, for all $q \ge 2$.
+  \item \texttt{prime\_coprime\_prime\_power\_pred} (\texttt{propext, Quot.sound}): proves $\gcd(p, p^f - 1) = 1$ for every prime $p$ and $f \ge 1$.
+  \item \texttt{depth2\_period\_pinning} (\texttt{propext, Quot.sound}): proves that for every prime $p$, $f \ge 1$, and $k$, if $(p^f - 1) \mid k$, $p \mid k$, and $k \mid p(p^f - 1)$, then $k = p(p^f - 1)$.
+\end{enumerate}
+}
+
+\begin{thebibliography}{9}
+
+\bibitem{dS00}
+M.~du~Sautoy,
+\emph{Counting $p$-groups and nilpotent groups},
+Inst.\ Hautes \'Etudes Sci.\ Publ.\ Math.\ \textbf{92} (2000), 63 to 112 (2001).
+
+\bibitem{ELG08}
+B.~Eick and C.~R.~Leedham-Green,
+\emph{On the classification of prime-power groups by coclass},
+Bull.\ Lond.\ Math.\ Soc.\ \textbf{40} (2008), no.~2, 274 to 288.
+
+\bibitem{EM2015}
+B.~Eick and T.~Moede,
+\emph{Nilpotent associative algebras and coclass theory},
+J.\ Algebra \textbf{434} (2015), 249 to 260.
+
+\bibitem{EM2017}
+B.~Eick and T.~Moede,
+\emph{Coclass theory for finite nilpotent associative algebras: Algorithms and a periodicity conjecture},
+Exp.\ Math.\ \textbf{26} (2017), no.~3, 267 to 274.
+
+\bibitem{LGN80}
+C.~R.~Leedham-Green and M.~F.~Newman,
+\emph{Space groups and groups of prime-power order. I},
+Arch.\ Math.\ (Basel) \textbf{35} (1980), no.~3, 193 to 202.
+
+\bibitem{Moede2016}
+T.~Moede,
+\emph{Coclass theory for nilpotent associative algebras},
+Ph.D.\ thesis, Technische Universit\"at Braunschweig, 2016.
+
+\bibitem{NO99}
+M.~F.~Newman and E.~A.~O'Brien,
+\emph{Classifying $2$-groups by coclass},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{351} (1999), no.~1, 131 to 169.
+
+\end{thebibliography}
+
+\end{document}

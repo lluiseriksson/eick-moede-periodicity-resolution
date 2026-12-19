@@ -1,0 +1,20 @@
+import EickMoedePeriodicity
+
+#print axioms EickMoedePeriodicity.threshold_bounds
+#print axioms EickMoedePeriodicity.pow_ge_ceil_log_bound
+#print axioms EickMoedePeriodicity.prime_dvd_binom
+#print axioms EickMoedePeriodicity.tpPow_one_add_prime_mod
+#print axioms EickMoedePeriodicity.tpPow_one_add_prime_pow_mod
+#print axioms EickMoedePeriodicity.trunc_poly_frobenius_period
+#print axioms EickMoedePeriodicity.oddPart_odd
+#print axioms EickMoedePeriodicity.oddPart_mul_pow2
+#print axioms EickMoedePeriodicity.oddPart_eq_one_iff
+#print axioms EickMoedePeriodicity.T001_branch_periodic
+#print axioms EickMoedePeriodicity.T001_minimal_period
+#print axioms EickMoedePeriodicity.T001_F7_counterexample
+#print axioms EickMoedePeriodicity.F7_noncube_ratios
+#print axioms EickMoedePeriodicity.T011_minimal_period
+#print axioms EickMoedePeriodicity.T010_minimal_period
+#print axioms EickMoedePeriodicity.T110_d1_minimal_period
+#print axioms EickMoedePeriodicity.prime_coprime_prime_power_pred
+#print axioms EickMoedePeriodicity.depth2_period_pinning
